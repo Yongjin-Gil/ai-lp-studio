@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI LP · 밤의 음악실</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><meta name="description" content="이야기를 적으면 한 장의 앨범이 됩니다. 장르를 고르면 AI가 앨범을 기획하고 가사를 써서 노래까지 불러요."><meta property="og:title" content="AI LP · 밤의 음악실"><meta property="og:description" content="이야기를 적으면, 한 장의 앨범이 됩니다."><meta property="og:image" content="og.png"><meta name="theme-color" content="#1b1410">
+<link rel="stylesheet" href="room.css">
+<link rel="stylesheet" href="lp.css">
+<link rel="stylesheet" href="cafe.css">
+<script src="api.js"></script><script defer src="genre-catalog.js"></script>
+<script defer src="lp-cover.js"></script>
+<script defer src="room.js"></script>
+<body class="cafe">
+<header id="top" aria-label="음악실 둘러보기">
+  <a class="brand" href="room.html"><span class="mark" aria-hidden="true"></span>AI LP</a>
+  <nav class="links">
+    <button type="button" data-open="albums">앨범</button>
+    <button type="button" data-open="turntable">턴테이블</button>
+    <button type="button" data-open="process">만드는 과정</button>
+    <button type="button" data-open="genres">장르</button>
+    <button type="button" data-open="about">만든 방법</button>
+  </nav>
+  <button type="button" id="night">밤 모드</button>
+</header>
+
+<section id="scene">
+  <div class="photo night" role="img" aria-label="LP가 벽을 채운 밤의 리스닝 바"></div>
+  <div class="veil"></div>
+  <div class="copy">
+    <p class="kicker"><span class="clock" id="clock">—</span> · LISTENING ROOM</p>
+    <h1>이야기를 적으면,<br>한 장의 앨범이 됩니다.</h1>
+    <p class="sub">장르를 고르면 AI가 앨범을 기획하고 가사를 써서 노래까지 불러요.</p>
+    <div class="acts">
+      <button type="button" class="btn main" data-open="turntable">앨범 들어보기</button>
+      <button type="button" class="btn" data-open="process">만드는 과정 보기</button>
+    </div>
+  </div>
+  <section id="now" aria-label="추천 음반" hidden>
+    <a class="featured-link"></a>
+    <div class="album-caption">
+      <div aria-live="polite" aria-atomic="true"><b></b><span></span></div>
+      <div class="album-arrows">
+        <button type="button" aria-label="이전 앨범"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+        <button type="button" aria-label="다음 앨범"><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </section>
+  <a class="scroll" href="#menu" aria-label="메뉴 보기"><span></span></a>
+</section>
+
+<section id="menu">
+  <figure class="side"><div class="side-photo" role="img" aria-label="조명이 켜진 음반 진열장"></div></figure>
+  <div class="board">
+    <p class="kicker">MENU</p>
+    <h2>오늘의 메뉴</h2>
+    <ul>
+      <li><button type="button" data-open="albums"><b>내 앨범</b><i></i><em id="m-albums">선반</em></button><small>선반에 꽂힌 앨범과 곡, 가사</small></li>
+      <li><button type="button" data-open="turntable"><b>턴테이블</b><i></i><em>A면 · B면</em></button><small>톤암을 내리고, 다 들으면 판을 뒤집어요</small></li>
+      <li><button type="button" data-open="process"><b>만드는 과정</b><i></i><em>사람과 AI</em></button><small>이야기 한 문단이 앨범이 되기까지, 누가 무엇을 하는지</small></li>
+      <li><button type="button" data-open="genres"><b>장르</b><i></i><em>18가지 소리</em></button><small>발라드부터 랩, 록, 드림 팝까지</small></li>
+      <li><button type="button" data-open="about"><b>만든 방법</b><i></i><em>기술과 기록</em></button><small>Gemma 4 · ACE-Step 1.5 · ffmpeg</small></li>
+    </ul>
+  </div>
+</section>
+
+<section id="shelf">
+  <div class="head"><p class="kicker">ON THE SHELF</p><h2>선반 위의 음반</h2></div>
+  <div class="rack" id="rack"></div>
+</section>
+
+<footer id="foot">
+  <p>사진 · <a href="https://unsplash.com/photos/sRrgfw5HnxI" target="_blank" rel="noopener">hamtom</a>, <a href="https://unsplash.com/photos/JHEGJTvatps" target="_blank" rel="noopener">Fatemeh Rz</a>, <a href="https://unsplash.com/photos/pPhRZSm0g44" target="_blank" rel="noopener">X F</a>, <a href="https://unsplash.com/photos/8KByBVAm1nM" target="_blank" rel="noopener">Vladislav Bogutski</a> (Unsplash) · 앨범 표지 이미지는 AI로 제작했습니다. 노래는 AI로 만들었습니다 (가사 Gemma 4 · 노래 ACE-Step 1.5)</p>
+</footer>
+
+<dialog id="panel" aria-labelledby="panel-title">
+  <header><span id="panel-pos"></span><button type="button" id="close" aria-label="닫기">×</button></header>
+  <h2 id="panel-title"></h2>
+  <div id="panel-body"></div>
+  <footer><button type="button" class="previous"></button><button type="button" class="next"></button></footer>
+</dialog>
+</body>
+</html>

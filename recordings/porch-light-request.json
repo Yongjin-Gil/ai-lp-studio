@@ -1,0 +1,15 @@
+{
+  "prompt": "Korean melodic indie rock, 88 BPM, 4/4, G major with an E minor pull. Four-bar intro led by a clean electric guitar arpeggio with light room ambience and audible string noise. Intimate mid-low male vocal, dry and close. Verse 1 starts with guitar and restrained fingerstyle bass; rim clicks enter halfway through. The chorus has a plain, memorable melody over ringing G–D/F#–Em7–Cadd9 chords, with the bass descending under the first line. Verse 2 keeps the pocket but adds light closed hi-hat. Strip back to one guitar and voice in the bridge and leave the final beat empty. In the final chorus, widen the guitar voicings, let the bass move between chord tones, and bring in the full kick, snare and cymbals. Keep the lead vocal close and steady at the same register. End with one resolving band hit, two bars of guitar decay, then silence.\n\nUse a natural mid-low male speaking register with a little grain at the ends of phrases. Sing in clear, conversational Korean. In the verses, let the melody follow the rhythm of an ordinary sentence. Give “네 이름” a brief pause, as if the speaker has just noticed it. Leave the second half of “네가 쓰던 가위를 꺼냈어” almost spoken.\n\nSing “현관 불을 켜 둘게” on the same melody in both choruses. The first time, say it with the ease of a habit. In the bridge, take one audible breath after “스위치를” and finish the thought quietly. In the final chorus, give “내” in “내 발밑이” a little more weight, then let the line settle at the same volume. Let the guitars and drums carry the lift. Sing the last “벗어 뒀어” plainly, release the vowel early, and give the room to the final chord.",
+  "lyrics": "[Intro · 4 bars]\n\n[Verse 1 · 8 bars]\n택배 상자가 문 앞에 와 있어\n받는 사람 칸에 아직 네 이름\n반송할 테이프를 찾다가\n네가 쓰던 가위를 꺼냈어\n\n복도 센서등이 꺼질 때까지\n상자를 안고 서 있었어\n밤눈이 어둡다던 네 말이 나서\n 들어와 현관 불을 켰어\n\n[Chorus · 8 bars]\n현관 불을 켜 둘게\n늦어도 발밑이 보이게\n신발 한 켤레만큼 비워 둔 자리\n나는 아직 그대로 두었어\n\n[Verse 2 · 8 bars]\n낮에 기사님이 다시 다녀갔어\n상자가 있던 데만 바닥이 밝아\n잊고 있던 운동화를 꺼내 신고\n한 정거장 먼저 내려 걸었어\n\n세탁소 앞에 물이 고여 있었어\n밟고 나서야 그걸 봤어\n젖은 양말로 계단을 올라와\n내 신발을 그 자리에 벗었어\n\n[Bridge · 4 bars]\n손을 뻗으면 닿는 스위치를\n그렇게 오래 바라봤어\n\n[Final Chorus · 8 bars]\n현관 불을 켜 둘게\n오늘은 내 발밑이 보이게\n신발 한 켤레만큼 비워 둔 자리\n거기에 내 신발을 벗어 뒀어\n\n[Outro · 2 bars]",
+  "bpm": 88,
+  "key_scale": "G major",
+  "time_signature": "4",
+  "vocal_language": "ko",
+  "audio_duration": 115,
+  "thinking": false,
+  "batch_size": 1,
+  "audio_format": "wav",
+  "use_cot_metas": false,
+  "use_cot_caption": false,
+  "use_cot_language": false
+}

@@ -1,0 +1,157 @@
+/* AI LP 공통 테마: 크림색 종이, 갈색 잉크, 테라코타 강조. index.html·album.html에서 가장 마지막에 불러 덮어쓴다. */
+:root{--ink:#362a23;--muted:#6b5d52;--paper:#f2e3d2;--card:#fffaf1;--line:#63594826;--line2:#63594845;--accent:#8b4e31;--accent2:#e3a46d;--deep:#3b2a20;--soft:#f3ebe0;--onDeep:#fff6e8;
+ font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif;color:var(--ink);background:var(--paper);color-scheme:light}
+/* 밤 모드(첫 화면에서 고른 값을 따른다) */
+:root.night{--ink:#fff1d8;--muted:#cdbfae;--paper:#141821;--card:#21252d;--line:#f8dbb926;--line2:#f8dbb945;--accent:#edbb8a;--accent2:#f2bc84;--deep:#f0dcc0;--soft:#2b2f38;--onDeep:#1b1d24;color-scheme:dark}
+body{background:var(--paper);color:var(--ink);transition:background .5s,color .5s}
+::selection{background:var(--accent2);color:#2a1c12}
+
+/* 머리: 첫 화면 내비게이션과 같게 */
+header{height:72px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--card) 80%,transparent);backdrop-filter:blur(10px);position:sticky;top:0;z-index:5}
+header .brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;letter-spacing:-.01em;word-spacing:.08em;color:var(--ink);text-decoration:none}
+header .mark{width:26px;height:26px;border-radius:50%;font-size:0;background:radial-gradient(circle,#e3a46d 0 21%,#191512 22% 27%,#2b2520 28% 100%);box-shadow:inset 0 0 0 2px #191512,0 2px 6px rgba(0,0,0,.25)}
+header a{color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;position:relative}
+header span a::after,header>a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--accent);transform:scaleX(0);transition:transform .22s}
+header span a:hover::after,header>a:hover::after{transform:scaleX(1)}
+header .brand::after{display:none}
+main{max-width:1040px}
+
+/* 글자: 굵고 촘촘한 산세리프 */
+#flow h1,h1{font-weight:800;letter-spacing:-.05em;line-height:1.2;color:var(--ink)}
+#flow h1{font-size:clamp(30px,4.4vw,44px);margin:14px 0 10px}
+#flow h2,h2{color:var(--ink);letter-spacing:-.02em}
+#flow h2{font-size:16px;margin:32px 0 12px}
+.lead,#flow .lead,#flow .help,.help{color:var(--muted);word-break:keep-all}
+.topline a,.panel a:not(.primary){color:var(--accent);font-weight:600;text-decoration:none}.topline a:hover{text-decoration:underline}
+.crumbs,.tag,.next small{color:var(--muted)}
+.warn{color:#b4532e}.status{color:var(--ink)}
+.night .warn{color:#f2a27a}
+
+/* 단추: 첫 화면 패널과 같은 알약 모양 */
+#flow button.primary,#flow a.primary,.primary{background:var(--accent);color:var(--card);border-radius:999px;padding:11px 20px;font-weight:600;min-height:44px;transition:filter .15s,transform .15s}
+#flow button.primary:hover:not(:disabled),#flow a.primary:hover{filter:brightness(1.1);transform:translateY(-1px)}
+#flow button.quiet{background:transparent;color:var(--accent);font-weight:600;border:1px solid var(--line2);border-radius:999px;padding:10px 18px}
+#flow button.quiet:hover:not(:disabled){background:var(--line)}
+#flow button.small{padding:5px 12px;min-height:0}
+#flow button.linkish{color:var(--accent)}
+#flow button:focus-visible,#flow a:focus-visible,.card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+/* 입력 */
+#flow textarea,#flow input[type=text],#flow input[type=number],#flow select{background:var(--card);border:1px solid var(--line2);border-radius:12px;color:var(--ink)}
+#flow textarea:focus,#flow input:focus,#flow select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(227,164,109,.35)}
+#flow [readonly]{background:var(--soft);color:var(--muted)}
+input[type=radio],input[type=checkbox]{accent-color:var(--accent)}
+#flow fieldset label,.radios label{display:inline-flex;align-items:center;gap:4px;margin:2px 14px 2px 0}
+
+/* 카드 */
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;color:var(--ink);transition:transform .18s,box-shadow .18s,border-color .18s}
+.card:hover{border-color:var(--line2);transform:translateY(-2px);box-shadow:0 10px 24px rgba(70,40,20,.1)}
+.card.selected{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset,0 10px 24px rgba(70,40,20,.1);background:var(--card)}
+.card.soon{opacity:1;cursor:not-allowed}.card.soon .art{filter:grayscale(.85) opacity(.55)}.card.soon .card-name,.card.soon .card-line{color:var(--muted);opacity:.7}
+.card.soon:hover{transform:none;box-shadow:none}
+.card-line{color:var(--muted)}
+.badge{background:var(--deep);color:var(--onDeep);top:20px;left:20px}.badge.mark{background:var(--accent2);color:var(--deep)}
+.art{border-radius:12px;background:none;aspect-ratio:4/3;overflow:hidden;box-shadow:0 6px 16px rgba(60,35,20,.18)}
+.art svg{display:block;width:100%;height:100%}
+.art-strip{gap:6px}.art-strip span{background:var(--soft);color:var(--muted);border-radius:8px}
+.cell{background:var(--soft);color:var(--ink)}.cell-label{color:var(--deep)}
+.resume{background:var(--card);border:1px solid var(--line);border-radius:16px}
+.panel{background:var(--card);border-color:var(--line);border-radius:18px}
+
+/* 알림 */
+.flow-notice:not(:empty){background:var(--deep);color:var(--onDeep);border-radius:12px}
+
+/* 앨범 화면 */
+.engines{color:var(--muted)}.engines .ready{color:#4f7a35}.engines .off{color:#a2401c}
+.narrative,.tracks li,.albumlist a{background:var(--card);border-color:var(--line);border-radius:18px}
+.tracks .no{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}.tracks .meta,.shelf span{color:var(--muted)}
+.heart{color:var(--accent)}.lyrics pre{background:var(--soft)}
+.shelf a{color:var(--ink)}.shelf b{font-size:16px;letter-spacing:-.02em}
+#flow a.listen{background:var(--accent);color:var(--card)}#flow a.listen:hover{filter:brightness(1.1)}
+.takes audio{accent-color:var(--accent)}
+
+@media (prefers-reduced-motion:reduce){.card,.card:hover,#flow button.primary:hover{transition:none;transform:none}}
+.art-strip{aspect-ratio:auto;height:96px;max-height:none;align-items:end;background:var(--soft);border-radius:12px;padding:10px 10px 0;box-sizing:border-box}
+.art-strip span{position:relative;height:100%;background:none;display:flex;align-items:flex-end;justify-content:center;font-size:11px;color:var(--muted);padding-bottom:4px}
+.art-strip span::before{content:"";position:absolute;left:18%;right:18%;bottom:22px;height:calc((100% - 26px) * var(--h) / 100);border-radius:8px 8px 2px 2px;background:linear-gradient(to top,var(--accent),var(--accent2))}
+.finish{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:#3b2a20;color:#fff6e8;border-radius:18px;padding:16px 20px;margin:18px 0}
+.finish b{display:block;font-size:19px;font-weight:800;letter-spacing:-.03em}.finish .help{color:#d9c3a5;margin:2px 0 0}
+.finish-actions{display:flex;gap:8px;flex-wrap:wrap}
+#flow .finish a.primary,#flow .finish button.primary{background:#e3a46d;color:#2a1c12;text-decoration:none;display:inline-block}
+#flow .finish a.primary:hover,#flow .finish button.primary:hover:not(:disabled){background:#f0b985}
+#flow .finish button.quiet{color:#fbefe0;border-color:#8a6a50}
+
+/* 밤 모드에서 밝게 남는 옛 색을 덮는다 */
+.night #flow textarea,.night #flow input[type=text],.night #flow input[type=number],.night #flow select{background:var(--soft);color:var(--ink)}
+.night .lyrics pre,.night .cell,.night .art-strip{background:var(--soft);color:var(--ink)}
+.night .engines .ready{color:#9fcf83}
+.night .flow-notice:not(:empty){color:#1b1d24}
+.night .finish{background:#2b2f38}
+
+/* 앨범 만들기 양식 */
+.kicker{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.2em;color:var(--accent)}
+#flow h2.shelf-title{font-size:26px;font-weight:800;letter-spacing:-.04em;margin:0 0 14px}
+.formcard{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,4vw,44px);margin:36px 0 20px;box-shadow:0 18px 50px #2b170d12}
+.formcard h1{margin-top:4px!important}
+.formcard .field{display:block;font-weight:700;margin:20px 0 8px}
+.formcard fieldset{margin:22px 0 0}.formcard legend{font-weight:700;margin-bottom:10px;font-size:15px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{position:relative;margin:0!important;cursor:pointer}
+.pill input{position:absolute;opacity:0;pointer-events:none}
+.pill span{display:inline-block;border:1px solid var(--line2);border-radius:999px;padding:8px 15px;font-size:14px;color:var(--ink);transition:background .15s,border-color .15s,color .15s}
+.pill:hover span{border-color:var(--accent)}
+.pill input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--card);font-weight:600}
+.pill input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+.genre-row{display:grid;grid-template-columns:72px 1fr;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.genre-row:first-of-type{border-top:0}
+.genre-name{font-size:13px;font-weight:700;color:var(--muted)}
+@media(max-width:560px){.genre-row{grid-template-columns:1fr;gap:6px}}
+
+/* 앨범 곡 카드 */
+.tracks{gap:14px!important}
+.tracks>li{grid-template-columns:52px minmax(0,1fr)!important;padding:20px 22px!important;border-radius:20px!important;background:var(--card)!important;border-color:var(--line)!important;box-shadow:0 10px 30px #2b170d0c;transition:box-shadow .2s,transform .2s}
+.tracks>li:hover{box-shadow:0 16px 40px #2b170d16}
+.tracks .no{font-size:30px!important;font-weight:800!important;letter-spacing:-.05em;color:var(--accent)!important;line-height:1}
+.tracks h3{font-size:19px!important;font-weight:800;letter-spacing:-.03em}
+.tracks .heart{color:var(--accent)}
+.tracks .meta{color:var(--muted)!important}
+.tracks .takes li{border-radius:999px!important;padding:2px 2px 2px 12px!important;transition:background .15s}
+.tracks .takes li:has(input:checked){background:var(--soft)!important}
+.tracks .takes input[type=radio]{accent-color:var(--accent)}
+audio::-webkit-media-controls-panel{background:var(--soft)}
+:root.night audio::-webkit-media-controls-panel{background:#e9dccb}
+
+/* ===== 레코드 카페 톤 (첫 화면 cafe.css와 같은 색·글꼴) ===== */
+:root{--serif:"Iowan Old Style","AppleMyungjo","Nanum Myeongjo","Noto Serif KR",Georgia,serif;
+ --ink:#2a1f19;--muted:#6e5f52;--paper:#ece2d3;--card:#f8f2e8;--line:#4a372a1f;--line2:#4a372a3d;--accent:#7a4a2c;--accent2:#c89a63;--deep:#2a1f19;--soft:#efe6d8;--onDeep:#f1e6d6}
+:root.night{--ink:#f1e6d6;--muted:#c4b29c;--paper:#120d0a;--card:#1f1814;--line:#f1e6d61a;--line2:#f1e6d633;--accent:#d9a46d;--accent2:#c89a63;--deep:#f1e6d6;--soft:#2a201a;--onDeep:#1b1410}
+body{background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* 머리: 짙은 원두색 띠, 아래로 LP 벽 사진이 살짝 비친다 */
+header{background:linear-gradient(#1b1410e6,#1b1410f2),url(img/record-cafe.jpg) center 35%/cover;border-bottom:1px solid #000;backdrop-filter:none}
+header .brand,header a{color:#f1e6d6}
+header .brand{font-family:var(--serif);font-weight:600;font-size:23px;letter-spacing:.02em}
+header .mark{background:radial-gradient(circle,#c89a63 0 21%,#0c0907 22% 27%,#1d1612 28% 100%);box-shadow:inset 0 0 0 2px #0c0907,0 0 0 1px #f1e6d633}
+header span{color:#f1e6d666}
+header span a{color:#f1e6d6cc;font-size:14px;letter-spacing:.04em}header span a:hover{color:#f1e6d6}
+header span a::after,header>a::after{background:#c89a63;height:1px}
+/* 제목: 명조 */
+#flow h1,h1,.formcard h1{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
+#flow h2.shelf-title,.tracks h3,.shelf b,.finish b{font-family:var(--serif);font-weight:400;letter-spacing:0}
+.kicker{font-weight:500;letter-spacing:.32em;font-size:11px;color:var(--accent2)}
+:root:not(.night) .kicker{color:#9a6b3f}
+/* 단추와 카드: 둥근 알약 대신 단정한 각 */
+#flow button.primary,#flow a.primary,.primary{border-radius:2px;letter-spacing:.06em;font-weight:500;background:var(--deep);color:var(--onDeep)}
+#flow button.quiet{border-radius:2px;letter-spacing:.04em;font-weight:500}
+.pill span{border-radius:2px;letter-spacing:.02em}
+.pill input:checked+span{background:var(--deep);border-color:var(--deep);color:var(--onDeep)}
+.card,.formcard,.narrative,.tracks li,.albumlist a,.resume,.panel{border-radius:4px}
+.tracks>li{border-radius:4px!important}.tracks .takes li{border-radius:2px!important}
+.art,.art-strip{border-radius:2px}
+.formcard{box-shadow:0 1px 0 #fff8 inset,0 24px 60px #2b170d14}
+#flow textarea,#flow input[type=text],#flow input[type=number],#flow select{border-radius:2px}
+.tracks .no{font-family:var(--serif);font-weight:400!important;color:var(--accent2)!important}
+.finish{background:#1b1410;border-radius:4px}
+#flow .finish a.primary,#flow .finish button.primary{background:#c89a63;color:#1b1410}
+.flow-notice:not(:empty){border-radius:2px}
+/* 그린 표지는 사진 톤에 맞춰 채도를 낮춘다 */
+.art svg,.shelf svg,.lp-cover svg{filter:saturate(.7) sepia(.18)}

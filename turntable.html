@@ -1,0 +1,76 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI LP · 턴테이블</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><meta name="description" content="이야기를 적으면 한 장의 앨범이 됩니다. 장르를 고르면 AI가 앨범을 기획하고 가사를 써서 노래까지 불러요."><meta property="og:title" content="AI LP · 오후의 음악실"><meta property="og:description" content="이야기를 적으면, 한 장의 앨범이 됩니다."><meta property="og:image" content="og.png"><meta name="theme-color" content="#f2e3d2">
+<link rel="stylesheet" href="lp.css"><link rel="stylesheet" href="turntable.css">
+<script src="api.js"></script><script defer src="lp-cover.js"></script><script defer src="turntable.js"></script></head>
+<body>
+<header class="tt-top"><a href="room.html#albums" id="back">← 음악실</a><a class="tt-brand" href="room.html">AI LP</a></header>
+<main id="room">
+ <section class="deck" aria-label="턴테이블">
+  <svg id="tt" viewBox="0 0 600 450" xmlns="http://www.w3.org/2000/svg" aria-label="월넛 턴테이블">
+   <defs>
+    <image id="hardware" href="img/tonearm.png" width="1024" height="1536"/>
+    <image id="base" href="img/deck.jpg" width="600" height="450"/>
+    <clipPath id="record"><circle cx="222" cy="217" r="196"/></clipPath>
+    <mask id="paper">
+     <circle cx="222" cy="217" r="68" fill="white"/>
+     <circle cx="222" cy="217" r="9" fill="black"/>
+    </mask>
+   </defs>
+   <use href="#base"/>
+   <circle cx="222" cy="217" r="196" fill="#151412"/>
+   <g id="vinyl" clip-path="url(#record)">
+    <use href="#base"/>
+   <g id="grooves"></g>
+   <g id="disc" mask="url(#paper)" font-family="Georgia,serif" text-anchor="middle">
+    <circle id="label" cx="222" cy="217" r="68" opacity=".88"/>
+    <circle cx="222" cy="217" r="63" fill="none" stroke="#291807" stroke-opacity=".45" stroke-width=".6"/>
+    <text id="label-side" x="222" y="179" font-size="10" letter-spacing="2"></text>
+    <text id="label-title" x="222" y="201" font-family="AppleMyungjo,serif" font-weight="700"></text>
+    <text id="label-sub" x="222" y="253" font-size="9" letter-spacing="1.5">AI LP · 33⅓</text>
+   </g>
+   </g>
+   <circle id="lamp" cx="562" cy="382" r="6.6" fill="#451808" opacity=".82"/>
+   <g id="arm">
+    <!-- Keep the counterweight inside the plinth and extend the straight tube. -->
+    <svg x="431" y="4" width="194.56" height="129.2" viewBox="0 0 1024 680">
+     <use href="#hardware"/>
+    </svg>
+    <svg x="431" y="133" width="194.56" height="157" viewBox="0 680 1024 480" preserveAspectRatio="none">
+     <use href="#hardware"/>
+    </svg>
+    <svg x="431" y="289.6" width="194.56" height="71.44" viewBox="0 1160 1024 376">
+     <use href="#hardware"/>
+    </svg>
+   </g>
+  </svg>
+  <button type="button" id="lines" aria-label="전체 가사 보기" hidden><span></span><span></span><span></span></button>
+  <div class="controls">
+   <button type="button" id="prev" aria-label="이전 곡">⏮</button>
+   <button type="button" id="play" class="big" aria-label="재생">▶</button>
+   <button type="button" id="next" aria-label="다음 곡">⏭</button>
+   <button type="button" id="flip" class="text">B면으로 뒤집기</button>
+   <div class="modes" role="group" aria-label="재생 방식">
+    <label title="한 곡 반복"><input type="checkbox" id="repeat" aria-label="한 곡 반복"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11V9a3 3 0 0 1 3-3h12M16 3l3 3-3 3M20 13v2a3 3 0 0 1-3 3H5M8 21l-3-3 3-3"/><path d="M11 10.6l1.4-.9v4.8"/></svg></label>
+    <label title="랜덤 재생"><input type="checkbox" id="shuffle" aria-label="랜덤 재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.2c1.5 0 2.5.7 3.3 1.9l4 6.2c.8 1.2 1.8 1.9 3.3 1.9H20M17.500 14l3 3-3 3M3 17h3.200c1.200 0 2.100-.5 2.800-1.300M13.600 8.300C14.300 7.500 15.300 7 16.500 7H20M17.500 4l3 3-3 3"/></svg></label>
+    <label title="자동 판 뒤집기"><input type="checkbox" id="autoflip" aria-label="자동 판 뒤집기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/><path d="M3.500 10A9 9 0 0 1 19 6.300M19.500 2.800v3.900h-3.900M20.500 14A9 9 0 0 1 5 17.700M4.500 21.200v-3.900h3.900"/></svg></label>
+   </div>
+   <label class="switch"><input type="checkbox" id="analog" checked> 아날로그 잡음</label>
+  </div>
+  <p id="now" class="now" aria-live="polite"></p>
+  <input type="range" class="seek" id="bar" min="0" max="100" step="0.1" value="0" disabled aria-label="재생 위치">
+ </section>
+ <aside class="sleeve-side">
+  <div id="sleeve"></div>
+  <h1 id="title"></h1>
+  <p id="speaker" class="speaker"></p>
+  <div id="sides"></div>
+  <p id="empty" class="empty" hidden></p>
+ </aside>
+</main>
+<dialog id="words" aria-labelledby="words-title">
+ <div id="words-art" aria-hidden="true"></div>
+ <header><div><h2 id="words-title"></h2><p id="words-album"></p></div><button type="button" id="words-close" aria-label="가사 닫기">×</button></header>
+ <ol id="words-list"></ol>
+ <footer><span id="words-now">0:00</span><input type="range" class="seek" id="words-bar" min="0" max="100" step="0.1" value="0" disabled aria-label="재생 위치"><span id="words-end">0:00</span><button type="button" id="words-play" aria-label="재생">▶</button></footer>
+</dialog>
+<audio id="audio" preload="auto"></audio>
+</body></html>

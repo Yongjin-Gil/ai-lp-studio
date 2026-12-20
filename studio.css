@@ -1,0 +1,18 @@
+/* 만드는 사이트(스튜디오) 공통 머리와 첫 화면. theme.css 다음에 부른다. */
+header .brand small{font:500 13px/1 -apple-system,"Apple SD Gothic Neo",sans-serif;letter-spacing:.04em;color:#1b1410;background:#c89a63;border-radius:2px;padding:5px 8px;word-spacing:0}
+header>span{display:flex;align-items:center;gap:22px}
+header span a[aria-current]{color:#f1e6d6}header span a[aria-current]::after{transform:scaleX(1)}
+header span a.out{border-left:1px solid #f1e6d633;padding-left:22px}header span a.out::after{left:22px}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:30px 0 64px}
+.door{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden;color:var(--ink);text-decoration:none;transition:box-shadow .2s,border-color .2s}
+.door:hover{border-color:var(--accent2);box-shadow:0 18px 44px #2b170d22}
+.door img{display:block;width:100%;aspect-ratio:16/8;object-fit:cover}
+.door>div{display:flex;flex-direction:column;flex:1;padding:24px 28px 28px}
+#flow .door h2{font-family:var(--serif);font-weight:400;font-size:30px;letter-spacing:-.01em;margin:0 0 4px}
+.door p:not(.kicker){margin:0;color:var(--muted)}
+.door ol{margin:18px 0 24px;padding:0;list-style:none;counter-reset:d;border-top:1px solid var(--line)}
+.door li{counter-increment:d;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.door li::before{content:counter(d);display:inline-block;width:26px;color:var(--accent);font-weight:600}
+.door .go{align-self:flex-start;margin-top:auto;background:var(--deep);color:var(--onDeep);border-radius:2px;padding:12px 20px;font-weight:500;letter-spacing:.04em}
+#albums{scroll-margin-top:100px}
+@media(max-width:760px){.doors{grid-template-columns:1fr}header{height:auto;flex-wrap:wrap;gap:8px 16px;padding-top:12px;padding-bottom:12px}header>span{gap:6px 16px;flex-wrap:wrap}header span a.out{border:0;padding:0}header span a.out::after{left:0}}

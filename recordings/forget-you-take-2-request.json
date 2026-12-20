@@ -1,0 +1,15 @@
+{
+  "prompt": "78 BPM, 4/4, D minor. Intimate dry guitar hip-hop, not a dance beat. Palm-muted clean electric guitar, deep bass, sparse swung kick, dry snare, few hats, exactly one adult male voice. Verses: low, near-spoken chest-voice rap, almost monotone, behind the beat. Chorus: same close low chest voice, narrow sung melody, no doubling or harmony. Bridge: drums retreat. Final chorus: increase only guitar, bass and drums; change to ringing guitar chords, moving bass, harder kick and snare. Keep the lead at the same low register and level. On the final word 'wish' alone, one involuntary brief crack into falsetto; return immediately to chest voice for 'I really could'. Last 'could' low, with one band hit, two seconds of guitar decay, then silence.",
+  "lyrics": "[Intro: muted guitar, bass and dry drums; instrumental]\n\n[Verse 1: low near-spoken chest-voice rap]\nI keep opening our messages with nothing new to read\nLooking for a little more than you ever meant to mean\nYou were telling me about your day, I carried it to bed\nMaking something out of every little thing you said\nNow it's late, I leave a drink beside a half-lit screen\nType a line, erase it, then I do the same routine\nYou never said to wait for you, I know that much is true\nStill, I put my evening on hold in case I heard from you\n\n[Chorus: narrow low chest-voice melody]\nI'll forget you\nI don't know how just yet\nI'm so tired of wanting you\nAnd losing sleep again\nYou don't have to love me\nI know you never said you would\nI'll forget you\nI wish I really could\n\n[Verse 2: low conversational rap]\nI'm getting tired of saying that I'm tired from work\nTired of laughing at myself to make it seem like it don't hurt\nI can tell you all the reasons I should leave this thing alone\nThen forget them in a second when your name lights up my phone\nAnd I hate how much I want that, how I'm waiting for it still\nHow I say I won't reply so fast, already knowing that I will\nYou don't owe me any more than what you freely want to give\nBut I can't keep hoping every day that you'll feel something different\n\n[Bridge: drums pull back, low half-spoken voice]\nIf I stop asking how you've been\nIt's not because I don't care\nI almost sent you something today\nThen remembered why I can't\n\n[Final Chorus: only guitar, bass and drums swell; voice remains low and close]\nI'll forget you\nI don't know how just yet\nI'm so tired of wanting you\nAnd losing sleep again\nYou don't have to love me\nI know you never said you would\nI'll forget you\n[Brief falsetto crack on wish only; immediately return to low chest voice]\nI wish I really could\n[End: low could, one band hit, guitar decay, silence]",
+  "bpm": 78,
+  "key_scale": "D minor",
+  "time_signature": "4",
+  "vocal_language": "en",
+  "audio_duration": 180,
+  "thinking": false,
+  "batch_size": 1,
+  "audio_format": "wav",
+  "use_cot_metas": false,
+  "use_cot_caption": false,
+  "use_cot_language": false
+}

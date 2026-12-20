@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4f3ee"><title>Loopdesk · 비트 스튜디오</title><link rel="stylesheet" href="style.css"><script defer src="engine.js"></script><script defer src="recommendations.js"></script><script defer src="app.js"></script></head>
+<body><header><div class="brand"><span class="mark" aria-hidden="true">▥</span>Loopdesk</div><span class="local"><i></i> 로컬 스튜디오</span></header>
+<main><div class="intro"><div><h1>비트 스튜디오</h1><p>원하는 느낌을 고르고, 마음에 드는 8마디를 SUNO로 가져가세요.</p></div></div>
+<section class="collection" aria-labelledby="collection-title"><div class="collection-head"><h2 id="collection-title">히트곡에서 컨셉 찾기</h2><label>아티스트 국가 <select id="country"></select></label></div>
+<div id="concepts"></div><p id="reason"></p><div id="refs"></div><h3>편곡 시안 듣기</h3><div id="drafts"></div></section>
+<details class="basic"><summary>기본 장르에서 시작하기</summary><div id="presets" class="cards"></div></details>
+<section class="desk" aria-label="트랙 편집기"><div class="transport"><div><h2 id="genre"></h2><div id="meta"></div></div><div class="controls"><span id="time">00:00</span><button id="play">▶ 재생</button></div></div>
+<div class="tuning"><label id="lift-label" hidden>후반 에너지 <select id="lift"><option value="0">잔잔하게</option><option value="1">조금 더 힘 있게</option><option value="2">확실하게 터지게</option></select></label><button id="hook" hidden>▶ 후반부터 듣기</button><label>BPM <input id="bpm" type="number" min="40" max="240" step="1" required></label><label>키 <select id="tonic"></select></label><label>조성 <select id="mode"><option value="major">장조</option><option value="minor">단조</option></select></label></div>
+<section class="harmony" aria-labelledby="harmony-title"><div class="harmony-head"><h3 id="harmony-title">코드 진행</h3><label>진행 틀 <select id="form"></select></label><label>화음 <select id="voicing"><option value="3">3화음</option><option value="7">7화음</option></select></label></div><div id="chords"></div></section>
+<div class="scroll"><div class="matrix"><div class="ruler"><span>TRACK MIXER</span><div id="numbers"></div></div><div id="tracks"></div></div></div></section>
+<section class="output"><div class="outhead"><h2>SUNO 프롬프트</h2><button id="copy">문구 복사</button></div><p id="prompt" lang="en"></p><p class="howto">마음에 들면 WAV를 SUNO의 오디오 입력에 올리고, 복사한 문구를 스타일 설명에 붙여 넣으세요.</p><div class="downloads"><span>8마디 루프 · PCM 16-bit · Mono</span><button id="txt">TXT 저장</button><button id="wav">↓ WAV 저장</button></div></section>
+<div id="status" role="status"></div></main></body></html>

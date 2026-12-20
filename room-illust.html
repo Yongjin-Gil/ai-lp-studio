@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI LP · 오후의 음악실</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><meta name="description" content="이야기를 적으면 한 장의 앨범이 됩니다. 장르를 고르면 AI가 앨범을 기획하고 가사를 써서 노래까지 불러요."><meta property="og:title" content="AI LP · 오후의 음악실"><meta property="og:description" content="이야기를 적으면, 한 장의 앨범이 됩니다."><meta property="og:image" content="og.png"><meta name="theme-color" content="#f2e3d2">
+<link rel="stylesheet" href="room.css">
+<script src="api.js"></script><script defer src="genre-catalog.js"></script>
+<script defer src="lp-cover.js"></script>
+<script defer src="room.js"></script>
+<body>
+<main>
+  <nav id="top" aria-label="음악실 둘러보기">
+    <a class="brand" href="room.html"><span class="mark" aria-hidden="true"></span>AI LP</a>
+    <div class="links">
+      <button type="button" data-open="albums">앨범</button>
+      <button type="button" data-open="turntable">턴테이블</button>
+      <button type="button" data-open="process">만드는 과정</button>
+      <button type="button" data-open="genres">장르</button>
+      <button type="button" data-open="about">만든 방법</button>
+    </div>
+  </nav>
+  <div id="hero-m" aria-hidden="true"><p class="kicker">AFTERNOON LISTENING ROOM</p><b>AI LP</b><p>이야기를 적으면, 한 장의 앨범이 됩니다.</p></div>
+  <div id="pan">
+    <div id="room">
+      <div id="art"></div>
+      <div id="hero">
+        <p class="kicker">AFTERNOON LISTENING ROOM</p>
+        <h1>AI LP</h1>
+        <p>이야기를 적으면, 한 장의 앨범이 됩니다.</p>
+      </div>
+      <div id="hint" hidden></div>
+    </div>
+  </div>
+  <div id="bar">
+    <p>방 안의 물건을 눌러 보세요. <span class="mobile-only">좌우로 밀어 둘러볼 수 있어요.</span></p>
+    <button type="button" id="night">밤 모드</button>
+  </div>
+</main>
+<dialog id="panel" aria-labelledby="panel-title">
+  <header><span id="panel-pos"></span><button type="button" id="close" aria-label="닫기">×</button></header>
+  <h2 id="panel-title"></h2>
+  <div id="panel-body"></div>
+  <footer><button type="button" class="previous"></button><button type="button" class="next"></button></footer>
+</dialog>
+</body>
+</html>

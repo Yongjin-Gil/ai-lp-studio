@@ -1,0 +1,241 @@
+{
+ "genres": [
+  {
+   "id": "ballad",
+   "name": "발라드",
+   "sounds": [
+    {
+     "id": "piano-ballad",
+     "name": "피아노 발라드",
+     "sound": "왼손 저음 사이로 한 음씩 노래가 드러남",
+     "sample": "showcase/genres/piano-ballad.m4a"
+    },
+    {
+     "id": "folk-ballad",
+     "name": "포크 발라드",
+     "sound": "손끝으로 뜯는 기타와 흔들리는 세 박",
+     "sample": "showcase/genres/folk-ballad.m4a"
+    },
+    {
+     "id": "soul-ballad",
+     "name": "소울 발라드",
+     "sound": "세분된 박 위에 긴 음이 걸림",
+     "sample": "showcase/genres/soul-ballad.m4a"
+    }
+   ]
+  },
+  {
+   "id": "dance",
+   "name": "댄스",
+   "sounds": [
+    {
+     "id": "disco-pop",
+     "name": "디스코 팝",
+     "sound": "고른 킥 사이를 옥타브 베이스가 튀어 다님",
+     "sample": "showcase/genres/disco-pop.m4a"
+    },
+    {
+     "id": "synth-pop",
+     "name": "신스 팝",
+     "sound": "짧게 되풀이되는 신스 음형과 고른 전자 드럼",
+     "sample": "showcase/genres/synth-pop.m4a"
+    },
+    {
+     "id": "uk-garage",
+     "name": "투스텝 댄스",
+     "sound": "킥이 비운 자리를 잘게 쪼갠 하이햇이 채움",
+     "sample": "showcase/genres/uk-garage.m4a"
+    }
+   ]
+  },
+  {
+   "id": "hiphop",
+   "name": "랩/힙합",
+   "sounds": [
+    {
+     "id": "boom-bap",
+     "name": "붐뱁",
+     "sound": "마른 스네어 뒤에 말끝이 느긋하게 놓임",
+     "sample": "showcase/genres/boom-bap.m4a"
+    },
+    {
+     "id": "trap",
+     "name": "트랩",
+     "sound": "긴 808과 빠른 하이햇이 교차",
+     "sample": "showcase/genres/trap.m4a"
+    },
+    {
+     "id": "guitar-rap",
+     "name": "기타 랩",
+     "sound": "짧게 끊는 기타에 낮은 랩과 좁은 음역의 훅",
+     "sample": "showcase/genres/guitar-rap.m4a"
+    }
+   ]
+  },
+  {
+   "id": "rnb",
+   "name": "R&B",
+   "sounds": [
+    {
+     "id": "neo-soul",
+     "name": "네오 소울",
+     "sound": "두꺼운 화음과 느슨한 백비트",
+     "sample": "showcase/genres/neo-soul.m4a"
+    },
+    {
+     "id": "alt-rnb",
+     "name": "얼터너티브 R&B",
+     "sound": "드문 서브베이스와 숨 가까운 보컬",
+     "sample": "showcase/genres/alt-rnb.m4a"
+    },
+    {
+     "id": "swing-rnb",
+     "name": "스윙 R&B",
+     "sound": "튕기는 셔플과 짧은 보컬 응답",
+     "sample": "showcase/genres/swing-rnb.m4a"
+    }
+   ]
+  },
+  {
+   "id": "indie",
+   "name": "인디",
+   "sounds": [
+    {
+     "id": "indie-band",
+     "name": "기타 밴드",
+     "sound": "맑은 일렉 기타, 손가락으로 치는 베이스, 작은 드럼이 한 방에서 연주",
+     "sample": "showcase/genres/indie-band.m4a"
+    },
+    {
+     "id": "dream-pop",
+     "name": "드림 팝",
+     "sound": "잔향 긴 기타 위에 선율이 떠 있음",
+     "sample": "showcase/genres/dream-pop.m4a"
+    },
+    {
+     "id": "indie-folk",
+     "name": "인디 포크",
+     "sound": "반복되는 핑거피킹 사이로 생활어가 들림",
+     "sample": "showcase/genres/indie-folk.m4a"
+    }
+   ]
+  },
+  {
+   "id": "rock",
+   "name": "록",
+   "sounds": [
+    {
+     "id": "alt-rock",
+     "name": "얼터너티브 록",
+     "sound": "살짝 일그러진 기타 리프와 힘 있는 드럼",
+     "sample": "showcase/genres/alt-rock.m4a"
+    },
+    {
+     "id": "pop-punk",
+     "name": "팝 펑크",
+     "sound": "빠른 다운스트로크와 따라 부를 짧은 훅",
+     "sample": "showcase/genres/pop-punk.m4a"
+    },
+    {
+     "id": "post-rock",
+     "name": "포스트 록",
+     "sound": "딜레이로 겹쳐 울리는 기타 반복 음형, 노래는 적게",
+     "sample": "showcase/genres/post-rock.m4a"
+    }
+   ]
+  }
+ ],
+ "flows": [
+  {
+   "id": "intimate",
+   "name": "바로 곁에서"
+  },
+  {
+   "id": "pulse",
+   "name": "리듬을 타고"
+  },
+  {
+   "id": "band-lift",
+   "name": "마지막에 활짝"
+  }
+ ],
+ "moods": [
+  "알아서",
+  "사랑",
+  "이별",
+  "인생·위로",
+  "드라마 OST"
+ ],
+ "process": {
+  "note": "〈다시 켜는 앰프〉를 만들 때 실제로 오간 내용",
+  "input": {
+   "concept": "졸업과 이별. 함께 밴드를 하던 친구들이 각자의 길로 흩어지는 마지막 해. 연습실, 첫 공연, 마지막 합주를 지나 고마웠다고 말하는 앨범.",
+   "sound": "기타 밴드",
+   "mood": "이별",
+   "songs": 6
+  },
+  "plan": {
+   "album": "마지막 합주곡",
+   "narrative": "서툴지만 열정 가득했던 밴드 활동의 시작과 찬란했던 첫 공연의 기억을 회상한다. 졸업이 다가오며 겪는 불안함과 서로에 대한 서운함을 지나 결국 서로의 꿈을 인정하게 된다. 함께한 시간에 대한 고마움을 전하며 각자의 길을 향해 웃으며 작별한다.",
+   "tracks": [
+    {
+     "no": 1,
+     "title": "튜닝의 시간",
+     "story": "처음으로 합을 맞추던 날, 서로 다른 소리가 하나로 어우러지는 순간의 벅찬 설렘을 느낀다."
+    },
+    {
+     "no": 2,
+     "title": "조명 아래 우리",
+     "story": "함께 땀 흘려 연습한 곡을 무대 위에서 연주하며, 이 순간이 영원하길 바라는 간절한 마음이 터져 나온다."
+    },
+    {
+     "no": 3,
+     "title": "여름밤의 리듬",
+     "story": "에어컨 바람 아래서 밤늦게까지 가사를 쓰고 웃고 떠들며 함께하는 시간 자체가 행복했던 날들이다."
+    },
+    {
+     "no": 4,
+     "title": "빈 악보의 여백",
+     "story": "각자의 진로 고민으로 예전처럼 웃지 못하고, 말하지 못한 불안함과 미안함이 섞인 혼잣말을 내뱉는다."
+    },
+    {
+     "no": 5,
+     "title": "다시 켜는 앰프",
+     "story": "서툴렀던 갈등을 뒤로하고 마지막으로 악기를 잡은 순간, 미련보다는 서로에 대한 응원의 마음이 앞선다."
+    },
+    {
+     "no": 6,
+     "title": "안녕, 나의 밴드",
+     "story": "텅 빈 연습실에 남은 온기를 느끼며, 함께 꿈꿨던 모든 시간에 대해 진심 어린 고마움을 전한다."
+    }
+   ]
+  },
+  "song": {
+   "title": "다시 켜는 앰프",
+   "scene": "먼지가 쌓인 악기 케이스",
+   "verse1": "맞지 않는 음정처럼 사소한 말다툼이 잦았던 우리, 서툴게 서로를 깎아내리며 결국 끝을 맞이한 상황에서 밀려오는 공허함과 미안함.",
+   "verse2": "마지막으로 합을 맞추던 순간, 너의 손끝에서 흐르는 완벽한 선율을 들으며 내가 놓친 너의 진심과 재능이 얼마나 컸는지 깨닫게 됨.",
+   "turn": "이제는 내 곁이 아니더라도, 네가 연주하는 모든 곳에서 가장 빛나는 주인공이 되길 바라는 진심 어린 응원.",
+   "hookCandidates": [
+    "넌 최고의 연주자",
+    "빛날 너의 연주를",
+    "가장 멋진 연주자",
+    "너는 완벽했어",
+    "빛나는 너의 음색"
+   ],
+   "hook": "너는 완벽했어",
+   "lyrics": "사소한 말들로\n우린 많이 싸웠어\n서로를 깎아내며\n상처만 남겼었지\n맞지 않는 음정\n억지로 맞췄던 날\n이제야 알 것 같아\n내가 너무 미안해\n\n너는 완벽했어\n그 누구보다 빛나\n너는 완벽했어\n나보다 더 높이 날아\n\n마지막 연주에\n네 손끝이 닿을 때\n들려오는 소리가\n너무나 아름다워\n내가 놓친 진심\n네가 가진 재능들\n이제야 보여서\n눈물이 고여와\n\n너는 완벽했어\n그 누구보다 빛나\n너는 완벽했어\n나보다 더 높이 날아\n\n우린 여기서 끝이지만\n너의 노래는 계속될 거야\n\n너는 완벽했어\n그 누구보다 빛나\n너는 완벽했어\n최고의 연주자야",
+   "bpm": 96,
+   "key": "E minor",
+   "seconds": 122,
+   "takes": 2,
+   "audio": "audio/a-mxtzbzkh129w/5.m4a"
+  },
+  "times": {
+   "plan": "약 2분",
+   "lyrics": "곡당 1~2분",
+   "song": "한 버전에 4~7분",
+   "finish": "앨범당 1분 안팎"
+  }
+ }
+}

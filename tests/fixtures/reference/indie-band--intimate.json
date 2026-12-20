@@ -1,0 +1,111 @@
+{
+ "fixtureOnly": true,
+ "source": "docs/song-flow/05-reference-song.md 12. (tag lines, hooks, Styles, Human, numbers copied verbatim). The verse lines in raw are test-only and not in 05.",
+ "selection": {
+  "genreId": "indie",
+  "subgenreId": "indie-band",
+  "conceptId": "intimate",
+  "country": null
+ },
+ "storyInput": {
+  "story": "이사를 마치고 돌아오는 길, 이제 내 열쇠로 열리지 않는 문 앞에 섰다.",
+  "lyricsLanguage": "ko",
+  "voiceId": "male",
+  "deliveryId": "soft-breath",
+  "deliveryTouched": false,
+  "advanced": null
+ },
+ "raw": {
+  "title": "낯선 문 앞에서",
+  "slots": {
+   "v1": [
+    "트럭 소리가 멀어지고",
+    "버스 창에 기대 앉아",
+    "주머니 속 열쇠 하나",
+    "손끝으로 만져 봐",
+    "내릴 곳을 지나쳐",
+    "옛 정류장에 내렸어",
+    "골목 끝에 불빛 하나",
+    "그 문 앞에 서 있어"
+   ],
+   "A": "문이 낯설어",
+   "y": "열쇠만 아직 그대로",
+   "v2": [
+    "열쇠를 넣어 돌려 봐도",
+    "반쯤에서 멈춰 서",
+    "문 너머 낯선 웃음",
+    "저녁 냄새가 새어 와",
+    "초인종 위 다른 이름",
+    "작게 소리 내 읽어",
+    "열쇠를 고리에서 빼",
+    "우편함에 넣고 와"
+   ],
+   "y2": "열쇠만 아직 손안에"
+  },
+  "wordNotes": []
+ },
+ "expected": {
+  "durationSec": 79,
+  "sections": [
+   {
+    "id": "intro",
+    "tagLine": "[Intro · 2 bars: single picked guitar notes]",
+    "startMMSS": "0:00",
+    "startSecRounded": 0
+   },
+   {
+    "id": "verse1",
+    "tagLine": "[Verse 1 · 8 bars: single picked guitar notes]",
+    "startMMSS": "0:06",
+    "startSecRounded": 6
+   },
+   {
+    "id": "hook",
+    "tagLine": "[Hook · 4 bars: picked guitar, long bass notes, rim clicks, only guitar between lines]",
+    "startMMSS": "0:27",
+    "startSecRounded": 27
+   },
+   {
+    "id": "verse2",
+    "tagLine": "[Verse 2 · 8 bars: single picked guitar notes]",
+    "startMMSS": "0:38",
+    "startSecRounded": 38
+   },
+   {
+    "id": "finalHook",
+    "tagLine": "[Final Hook · 4 bars: picked guitar, long bass notes, rim clicks, only guitar between lines; same small voice]",
+    "startMMSS": "1:00",
+    "startSecRounded": 60
+   },
+   {
+    "id": "outro",
+    "tagLine": "[Outro · 2 bars: one guitar note rings out]",
+    "startMMSS": "1:11",
+    "startSecRounded": 71
+   }
+  ],
+  "hooks": {
+   "A": "문이 낯설어",
+   "y": "열쇠만 아직 그대로",
+   "y2": "열쇠만 아직 손안에"
+  },
+  "styles": "Korean melodic indie band rock. Clean electric guitar, fingerstyle bass, small live drum kit, light room ambience. Verses: one clean guitar picking single notes, nothing else. Hooks: picked guitar notes, long bass notes, rim clicks; only guitar between sung lines. It never builds; the last hook stays as small as the first. No distortion, power chords, synths, strings or key changes. Ending: one guitar note left ringing, then silence.",
+  "human": "Adult male mid-low chest voice, singing Korean close and soft, with audible breath. Hooks: same pitch as the verses, hold “문이 낯설어”, rest after each line. Final hook: same size; only the last word changes. No belting, high notes, ad-libs or harmonies. Stop before the last guitar note.",
+  "trimmed": [],
+  "warnings": [],
+  "ditTokens": 223
+ },
+ "mustNotContain": [
+  "Bridge",
+  "Final chorus",
+  "Chorus:",
+  "ringing open",
+  "walking bass",
+  "crash",
+  "full kit",
+  "answer",
+  "stops for one beat",
+  "grow",
+  "lift"
+ ]
+}

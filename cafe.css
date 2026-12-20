@@ -1,0 +1,179 @@
+/* AI LP 첫 화면 초안: 사진 기반 감성카페. room.css의 패널 스타일 위에 덮어쓴다. */
+body.cafe{
+ --serif:"Iowan Old Style","AppleMyungjo","Nanum Myeongjo","Noto Serif KR",Georgia,serif;
+ --bean:#1b1410;--roast:#2a1f19;--cream:#f1e6d6;--latte:#d8c3a5;--brass:#c89a63;
+ --paper:#f5ede1;--accent:#7a4a2c;--ink:#2a1f19;--sub:#6e5f52;--line:#4a372a24;--wash:#ebe0d0;
+ background:var(--bean);color:var(--cream);display:block;color-scheme:dark}
+body.cafe.night{--paper:#221a15;--accent:#d9a46d;--ink:#f1e6d6;--sub:#c4b29c;--line:#f1e6d61f;--wash:#2d231c;background:#120d0a;color:var(--cream)}
+.cafe main{display:block}
+/* 필름 질감 */
+.cafe::after{content:"";position:fixed;inset:-50%;z-index:50;pointer-events:none;opacity:.07;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+ animation:grain 1.2s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+
+/* 위쪽 메뉴: 사진 위에 얹힌다 */
+.cafe #top{position:fixed;top:0;left:0;right:0;z-index:20;width:auto;max-width:none;background:linear-gradient(#0d0907b3,#0d090700);padding:22px clamp(20px,4.5vw,72px) 40px;color:var(--cream);transition:background .4s,padding .4s}
+.cafe #top.solid{background:#1b1410ee;padding-bottom:18px;backdrop-filter:blur(8px)}
+.cafe .brand{color:var(--cream);font-family:var(--serif);font-weight:600;font-size:24px;letter-spacing:.02em}
+.cafe .mark{background:radial-gradient(circle,#c89a63 0 21%,#0c0907 22% 27%,#1d1612 28% 100%);box-shadow:inset 0 0 0 2px #0c0907,0 0 0 1px #f1e6d633}
+.cafe .links{margin-left:auto}
+.cafe .links button{font-size:14px;letter-spacing:.04em;color:#f1e6d6cc}
+.cafe .links button:hover{color:var(--cream)}
+.cafe .links button::after{background:var(--brass);height:1px}
+.cafe #night{border:1px solid #f1e6d64d;color:var(--cream);font-size:13px;padding:8px 16px;letter-spacing:.04em}
+.cafe #night:hover{background:#f1e6d61a}
+
+/* 첫 장면 */
+#scene{position:relative;height:100svh;min-height:560px;overflow:hidden;isolation:isolate}
+#scene .photo{position:absolute;inset:-3%;background-size:cover;background-position:center;transition:opacity 1.4s ease;animation:drift 28s ease-in-out infinite alternate}
+/* 낮 사진: 테이블 가운데 병이 보이지 않게 왼쪽(커피 바와 LP 벽)만 크게 보여 준다 */
+#scene .day{background-image:url(img/record-cafe.jpg);background-size:max(196%,calc(100svh * 2.94)) auto;background-position:0% 38%}
+#scene .night{background-image:url(img/cafe-night.jpg);opacity:0}
+/* 첫 장면은 낮·밤 상관없이 밤의 리스닝 바 사진으로 고정 */
+#scene .night{opacity:1}#scene .day{display:none}
+@keyframes drift{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.09) translate(-1.2%,-1%)}}
+#scene .veil{position:absolute;inset:0;background:linear-gradient(90deg,#0f0a08e6 0%,#0f0a08a6 34%,#0f0a0826 62%,#0f0a0800 80%),linear-gradient(0deg,#0f0a08cc 0%,#0f0a0800 38%)}
+#scene .copy{position:absolute;left:clamp(20px,6.5vw,110px);bottom:clamp(70px,14svh,150px);max-width:680px;color:var(--cream)}
+.cafe .kicker{margin:0 0 18px;font-size:12px;letter-spacing:.32em;font-weight:500;color:var(--brass)}
+#scene h1{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(36px,5vw,76px);line-height:1.22;letter-spacing:-.02em;word-break:keep-all;text-shadow:0 2px 30px #0008}
+#scene .sub{margin:22px 0 0;font-size:clamp(15px,1.25vw,18px);line-height:1.7;color:#e9dcc9cc;max-width:440px;word-break:keep-all}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.btn{border:1px solid #f1e6d666;border-radius:2px;padding:14px 26px;font-size:14px;letter-spacing:.08em;color:var(--cream);transition:background .25s,color .25s}
+.btn:hover{background:#f1e6d61a}
+.btn.main{background:var(--cream);color:var(--bean);border-color:var(--cream)}
+.btn.main:hover{background:#fff;color:#000}
+.scroll{position:absolute;left:50%;bottom:26px;width:22px;height:36px;border:1px solid #f1e6d680;border-radius:12px;transform:translateX(-50%)}
+.scroll span{position:absolute;left:50%;top:7px;width:2px;height:7px;margin-left:-1px;background:var(--cream);border-radius:2px;animation:wheel 1.8s ease-in-out infinite}
+@keyframes wheel{to{transform:translateY(11px);opacity:0}}
+
+/* 지금 흐르는 음반 */
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* 메뉴판 */
+#menu{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);min-height:92svh;background:var(--roast)}
+#menu .side{margin:0;position:relative;overflow:hidden}
+.side-photo{position:absolute;inset:0;background:url(img/listening-room.jpg) 40% center/cover;filter:saturate(.92)}
+#menu .side::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0000 60%,var(--roast))}
+.board{padding:clamp(48px,9vw,140px) clamp(24px,7vw,120px);color:var(--cream)}
+.board h2,#shelf h2{margin:0 0 40px;font-family:var(--serif);font-weight:400;font-size:clamp(32px,3.6vw,54px);letter-spacing:-.01em}
+.board ul{list-style:none;margin:0;padding:0}
+.board li{border-top:1px solid #f1e6d61f;padding:20px 0 18px}
+.board li:last-child{border-bottom:1px solid #f1e6d61f}
+.board li button{display:flex;align-items:baseline;gap:14px;width:100%;text-align:left;color:var(--cream)}
+.board li b{font-family:var(--serif);font-weight:400;font-size:clamp(20px,1.8vw,26px);transition:color .2s}
+.board li i{flex:1;border-bottom:1px dotted #f1e6d64d;transform:translateY(-5px)}
+.board li em{font-style:normal;font-size:13px;letter-spacing:.06em;color:var(--brass);white-space:nowrap}
+.board li small{display:block;margin-top:6px;font-size:14px;color:#e9dcc980}
+.board li button:hover b{color:var(--brass)}
+
+/* 선반 */
+#shelf{position:relative;isolation:isolate;padding:clamp(60px,10vw,140px) clamp(20px,6.5vw,110px) 90px;background:url(img/listening-room.jpg) center 70%/cover}
+#shelf::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#1b1410f2,#1b1410d9 40%,#1b1410f5)}
+#shelf .head{max-width:1300px;margin:0 auto}
+.rack{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:40px 28px;padding-bottom:28px;border-bottom:10px solid #4a3324;box-shadow:0 18px 30px -18px #000}
+.rack a{color:var(--cream);text-decoration:none;display:block}
+.rack .cover{aspect-ratio:1;box-shadow:0 18px 30px #0009;transition:transform .3s}
+.rack .cover svg{width:100%;height:100%;display:block}
+.rack a:hover .cover{transform:translateY(-6px)}
+.rack b{display:block;margin-top:14px;font-family:var(--serif);font-weight:400;font-size:17px}
+.rack small{color:#e9dcc980;font-size:12px;letter-spacing:.06em}
+.rack .empty{color:#e9dcc999}
+#foot{padding:28px clamp(20px,6.5vw,110px);background:#0d0907;color:#e9dcc966;font-size:12px;line-height:1.7}
+#foot a{color:#e9dcc999}
+
+/* 패널: 종이 메뉴판 느낌 */
+.cafe dialog{border-radius:4px;border:none;box-shadow:0 30px 90px #000a}
+.cafe dialog::backdrop{background:#0b0806a6;backdrop-filter:blur(3px)}
+.cafe dialog h2{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
+.cafe dialog header{letter-spacing:.24em;font-weight:500;font-size:11px}
+.cafe dialog footer button,.cafe .cta{border-radius:2px;letter-spacing:.04em;font-weight:500}
+.cafe .stats div{border-radius:2px}
+.cafe .stats b{font-family:var(--serif);font-weight:400}
+.cafe .shelfgrid .cover,.cafe .rows li .mini{border-radius:0}
+
+@media(max-width:860px){
+ .cafe .links{display:none}
+ #scene .veil{background:linear-gradient(0deg,#0f0a08f2 0%,#0f0a08b3 45%,#0f0a0833 80%)}
+ .cafe #top{flex-direction:row;align-items:center;padding:16px 20px 30px}
+ #scene .copy{left:22px;right:22px;bottom:150px}
+ #scene .day{background-size:cover;background-position:0% 40%}
+ .scroll{display:none}
+ #menu{grid-template-columns:1fr}
+ #menu .side{height:52svh}
+ #menu .side::after{background:linear-gradient(180deg,#0000 55%,var(--roast))}
+ .rack{grid-template-columns:repeat(2,1fr);gap:28px 18px}
+}
+@media(prefers-reduced-motion:reduce){#scene .photo,.cafe::after{animation:none}}
+/* 그린 표지를 사진 톤에 맞춘다: 채도를 낮추고 종이 질감 */
+.rack .cover,.cafe .shelfgrid .cover,.cafe .rows li .mini{position:relative;filter:none}
+.rack .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#ffffff1f,#0000 40%,#00000033);mix-blend-mode:soft-light;pointer-events:none}
+
+/* 밤의 음악실 */
+.cafe::after,#scene .photo,.scroll span{animation:none}
+.cafe::after{opacity:.035}
+.cafe #night,#now[hidden]{display:none}
+.cafe .links{display:flex}
+.cafe .links button{color:#fff4e4;font-size:15px}
+.cafe #top{background:linear-gradient(#100d0af2,transparent)}
+.cafe .mark{background:radial-gradient(circle,#161311 8%,#f6dfba 9% 25%,transparent 26%),repeating-radial-gradient(circle,#f6dfba 0 1px,transparent 1.5px 3px)}
+#scene .veil{background:linear-gradient(90deg,#100c09dd,#100c0999 42%,#100c0933 80%),linear-gradient(0deg,#100c09ed,transparent 70%)}
+#scene .copy{max-width:none}
+#scene h1{font-size:clamp(34px,4.55vw,78px);letter-spacing:-.055em;line-height:1.32}
+#scene .sub{max-width:30em;color:#ecdfcf}
+.btn{font-size:15px;letter-spacing:.01em}
+.btn.main{background:#efbf8a;border-color:#efbf8a}
+.rack small,#foot,#foot a{color:#d0bfab}
+.rack{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1120px}
+.rack b{font-size:20px;word-break:keep-all}
+.cafe :focus-visible{outline:2px solid #edae6e;outline-offset:3px}
+
+@media(max-width:860px){
+ #scene .copy{bottom:190px}
+ #scene .veil{background:linear-gradient(0deg,#100d0b 0%,#100d0bbb 55%,#100d0b44)}
+ #scene{min-height:660px}
+ .rack{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){
+ .cafe #top,.cafe #top.solid{flex-direction:column;align-items:start;gap:6px;padding:13px 20px 12px;background:linear-gradient(#110e0bf5,#110e0bc9 76%,transparent)}
+ .cafe #top.solid{background:#15110ff7}
+ .cafe .links{width:100%;justify-content:space-between;gap:4px}
+ .cafe .links button{font-size:clamp(12px,3.6vw,15px);letter-spacing:0}
+ #scene h1{font-size:8.55vw}
+ .acts .btn{padding:14px 10px;flex:1;font-size:14px}
+ .rack b{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){.cafe *,.cafe *::after{transition:none!important;animation:none!important}.rack a:hover .cover{transform:none}}
+
+/* 추천 음반 */
+#scene{display:flex;align-items:center;justify-content:space-between;padding:72px 7% 0}
+#scene .copy{position:relative;inset:auto;width:55%}
+#scene h1{font-size:min(4.32vw,78px)}
+#scene .sub{font-size:clamp(15px,1.25vw,19px)}
+#scene .veil{background:linear-gradient(90deg,#100c09ea,#100c09ad 48%,#100c0966),linear-gradient(0deg,#100c09ef,transparent 82%)}
+#now{width:41%;max-width:min(690px,86svh);color:var(--cream)}
+.featured-link{display:grid;filter:drop-shadow(0 18px 16px #0009)}
+.featured-link .lp{grid-area:1/1;width:100%;aspect-ratio:1.35}
+.featured-link .lp-cover{width:74.07%;border-radius:0}
+.featured-link .lp-disc{top:1%;width:72.5%;transform:none}
+.album-caption{display:flex;align-items:center;justify-content:space-between;margin-top:14px;gap:6px;position:relative}
+.album-caption b{font-size:15px;font-weight:500;margin-right:12px;word-break:keep-all}
+.album-caption span{font-size:14px;color:#deceba;white-space:pre}
+.album-arrows:not([hidden]){display:flex;gap:8px;flex:none}
+.album-arrows button{width:43px;height:43px;border-radius:50%;border:1px solid #f1e6d675;color:inherit;display:grid;place-items:center;background:#130f0ba6;padding:0}
+.album-arrows button:hover{background:#efbf8a;color:#241b12}
+.album-arrows svg{width:21px;fill:none;stroke:currentColor;stroke-width:1.6}
+@media(max-width:1120px){
+ .album-caption span{display:block;margin-top:4px}
+ #scene{padding-inline:5%}
+}
+@media(max-width:740px){
+ #scene{height:auto;min-height:100svh;flex-direction:column;justify-content:center;padding:125px 6% 36px;gap:38px}
+ #scene .copy{width:100%}
+ #scene h1{font-size:min(8.55vw,48px)}
+ #scene .sub{margin-top:14px}
+ .acts{margin-top:22px}
+ #now{width:min(94%,370px)}
+ #scene .veil{background:linear-gradient(#100c0988,#100c09c9 45%,#100c09ed)}
+}
+#now{position:relative}

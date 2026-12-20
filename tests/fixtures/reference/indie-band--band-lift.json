@@ -1,0 +1,298 @@
+{
+  "fixtureOnly": true,
+  "source": "docs/song-flow/05-reference-song.md §1–§9 (copied verbatim)",
+  "selection": {
+    "genreId": "indie",
+    "subgenreId": "indie-band",
+    "conceptId": "band-lift",
+    "country": null
+  },
+  "storyInput": {
+    "story": "이사를 마치고 돌아오는 길, 이제 내 열쇠로 열리지 않는 문 앞에 섰다.",
+    "lyricsLanguage": "ko",
+    "voiceId": "male",
+    "deliveryId": "plain-talk",
+    "deliveryTouched": false,
+    "advanced": null
+  },
+  "brief": {
+    "schemaVersion": 1,
+    "genreId": "indie",
+    "subgenreId": "indie-band",
+    "conceptId": "band-lift",
+    "story": "이사를 마치고 돌아오는 길, 이제 내 열쇠로 열리지 않는 문 앞에 섰다.",
+    "lyricsLanguage": "ko",
+    "voiceId": "male",
+    "deliveryId": "plain-talk",
+    "bpm": 88,
+    "timeSignature": "4/4",
+    "keyScale": "G major",
+    "durationMode": "auto",
+    "durationSec": 117,
+    "totalBars": 42,
+    "sections": [
+      {
+        "id": "intro",
+        "tag": "Intro",
+        "bars": 4,
+        "level": "0",
+        "vocal": "none",
+        "extras": [],
+        "startSec": 0,
+        "cue": "single picked guitar notes"
+      },
+      {
+        "id": "verse1",
+        "tag": "Verse 1",
+        "bars": 8,
+        "level": "1",
+        "vocal": "sung",
+        "extras": [],
+        "slots": "v1[8]",
+        "startSec": 10.9,
+        "cue": "picked guitar, long bass notes, rim clicks"
+      },
+      {
+        "id": "chorus",
+        "tag": "Chorus",
+        "bars": 8,
+        "level": "2",
+        "vocal": "sung",
+        "extras": [],
+        "slots": [
+          "A",
+          "x",
+          "A",
+          "y"
+        ],
+        "startSec": 32.7,
+        "cue": "short strummed chords, steady bass, light snare"
+      },
+      {
+        "id": "verse2",
+        "tag": "Verse 2",
+        "bars": 8,
+        "level": "1",
+        "vocal": "sung",
+        "extras": [],
+        "slots": "v2[8]",
+        "startSec": 54.5,
+        "cue": "picked guitar, long bass notes, rim clicks"
+      },
+      {
+        "id": "bridge",
+        "tag": "Bridge",
+        "bars": 4,
+        "level": "0",
+        "vocal": "sung",
+        "extras": [
+          "last-beat-empty"
+        ],
+        "slots": "br[2]",
+        "startSec": 76.4,
+        "cue": "single picked guitar notes, last beat empty"
+      },
+      {
+        "id": "finalChorus",
+        "tag": "Final Chorus",
+        "bars": 8,
+        "level": "3",
+        "vocal": "sung",
+        "extras": [],
+        "slots": [
+          "A",
+          "x",
+          "A",
+          "y2"
+        ],
+        "startSec": 87.3,
+        "cue": "ringing open guitar chords, walking bass, full kit; voice stays low and level"
+      },
+      {
+        "id": "outro",
+        "tag": "Outro",
+        "bars": 2,
+        "level": null,
+        "vocal": "none",
+        "extras": [],
+        "startSec": 109.1,
+        "cue": "one band hit, ring out, silence"
+      }
+    ],
+    "slotSyllables": {
+      "v1": [
+        7,
+        10
+      ],
+      "v2": [
+        7,
+        10
+      ],
+      "br": [
+        6,
+        10
+      ],
+      "A": [
+        5,
+        7
+      ],
+      "x": [
+        7,
+        10
+      ],
+      "y": [
+        7,
+        10
+      ],
+      "y2": [
+        7,
+        10
+      ]
+    },
+    "finalVariation": "y2 != y",
+    "text": {
+      "styles": {
+        "head": "Korean melodic indie band rock.",
+        "palette": "Clean electric guitar, fingerstyle bass, small live drum kit",
+        "texture": "light room ambience",
+        "textureOptions": [
+          "light room ambience",
+          "a close-miked dry amp",
+          "soft tape warmth"
+        ],
+        "arc": [
+          "Verses: picked guitar notes, long bass notes, rim clicks.",
+          "First chorus: short strummed guitar chords, steady bass, light snare.",
+          "Bridge: vocal over one clean guitar picking single notes, nothing else; last beat rests.",
+          "Final chorus: ringing open guitar chords, walking bass, full kit with crash."
+        ],
+        "safety": "Only the band grows.",
+        "avoid": "No distortion, power chords, synths, strings or key changes.",
+        "outro": "Ending: one band hit, ring-out, silence."
+      },
+      "human": {
+        "voice": "Adult male mid-low chest voice, singing Korean almost spoken, plain and steady.",
+        "lines": [
+          "Every chorus: same melody, low register and level; hold the vowels of “{A}”."
+        ],
+        "bans": "No belting, ad-libs or harmonies.",
+        "ending": "Release the last word early."
+      }
+    },
+    "checkWords": [
+      "distort",
+      "power chord",
+      "synth",
+      "string section",
+      "orchestra",
+      "key change",
+      "modulat",
+      "belt",
+      "high note",
+      "higher",
+      "louder",
+      "ad-lib",
+      "adlib",
+      "harmon",
+      "double",
+      "falsetto",
+      "shout"
+    ],
+    "strip": {
+      "start": [
+        "verse1",
+        "verse2"
+      ],
+      "chorus": [
+        "chorus"
+      ],
+      "end": [
+        "finalChorus",
+        "outro"
+      ]
+    },
+    "textureIndex": 0,
+    "country": null
+  },
+  "raw": {
+    "title": "손에 익은 문",
+    "slots": {
+      "v1": [
+        "빈 트럭이 먼저 떠나고",
+        "나는 버스를 탔어",
+        "주머니 속 열쇠고리가",
+        "오늘따라 가벼워",
+        "반납한 건 하나뿐인데",
+        "손이 자꾸 세어 봐",
+        "내리는 곳을 지나쳐서",
+        "옛날 정류장에 섰어"
+      ],
+      "A": "손이 먼저 기억해",
+      "x": "셋째 계단 삐걱이는 소리",
+      "y": "아직 주머니 속 열쇠",
+      "v2": [
+        "열쇠를 꽂아 돌려 봐도",
+        "반 바퀴에서 멈춰",
+        "문 너머 낯선 텔레비전",
+        "저녁 뉴스가 새어 나와",
+        "초인종 위에 붙은 이름",
+        "소리 내서 읽어 봐",
+        "열쇠를 고리에서 빼서",
+        "우편함에 넣고 왔어"
+      ],
+      "br": [
+        "계단 불이 꺼질 때까지",
+        "거기 서 있었어"
+      ],
+      "y2": "이제 빈 고리를 쥐고 가"
+    },
+    "wordNotes": [
+      {
+        "word": "반 바퀴에서",
+        "note": "stop short, as if the key just jammed"
+      }
+    ]
+  },
+  "expected": {
+    "title": "손에 익은 문",
+    "lyrics": "[Intro · 4 bars: single picked guitar notes]\n\n[Verse 1 · 8 bars: picked guitar, long bass notes, rim clicks]\n빈 트럭이 먼저 떠나고\n나는 버스를 탔어\n주머니 속 열쇠고리가\n오늘따라 가벼워\n반납한 건 하나뿐인데\n손이 자꾸 세어 봐\n내리는 곳을 지나쳐서\n옛날 정류장에 섰어\n\n[Chorus · 8 bars: short strummed chords, steady bass, light snare]\n손이 먼저 기억해\n셋째 계단 삐걱이는 소리\n손이 먼저 기억해\n아직 주머니 속 열쇠\n\n[Verse 2 · 8 bars: picked guitar, long bass notes, rim clicks]\n열쇠를 꽂아 돌려 봐도\n반 바퀴에서 멈춰\n문 너머 낯선 텔레비전\n저녁 뉴스가 새어 나와\n초인종 위에 붙은 이름\n소리 내서 읽어 봐\n열쇠를 고리에서 빼서\n우편함에 넣고 왔어\n\n[Bridge · 4 bars: single picked guitar notes, last beat empty]\n계단 불이 꺼질 때까지\n거기 서 있었어\n\n[Final Chorus · 8 bars: ringing open guitar chords, walking bass, full kit; voice stays low and level]\n손이 먼저 기억해\n셋째 계단 삐걱이는 소리\n손이 먼저 기억해\n이제 빈 고리를 쥐고 가\n\n[Outro · 2 bars: one band hit, ring out, silence]",
+    "styles": "Korean melodic indie band rock. Clean electric guitar, fingerstyle bass, small live drum kit, light room ambience. Verses: picked guitar notes, long bass notes, rim clicks. First chorus: short strummed guitar chords, steady bass, light snare. Bridge: vocal over one clean guitar picking single notes, nothing else; last beat rests. Final chorus: ringing open guitar chords, walking bass, full kit with crash. Only the band grows. No distortion, power chords, synths, strings or key changes. Ending: one band hit, ring-out, silence.",
+    "human": "Adult male mid-low chest voice, singing Korean almost spoken, plain and steady. Every chorus: same melody, low register and level; hold the vowels of “손이 먼저 기억해”. No belting, ad-libs or harmonies. Release the last word early.",
+    "trimmed": [
+      "wordNote"
+    ],
+    "warnings": [],
+    "ditTokens": 231
+  },
+  "edit": {
+    "section": "Verse 1",
+    "lineIndex": 5,
+    "from": "손이 자꾸 세어 봐",
+    "to": "괜히 한 번 흔들어 봐"
+  },
+  "payloadV2": {
+    "prompt": "Korean melodic indie band rock. Clean electric guitar, fingerstyle bass, small live drum kit, light room ambience. Verses: picked guitar notes, long bass notes, rim clicks. First chorus: short strummed guitar chords, steady bass, light snare. Bridge: vocal over one clean guitar picking single notes, nothing else; last beat rests. Final chorus: ringing open guitar chords, walking bass, full kit with crash. Only the band grows. No distortion, power chords, synths, strings or key changes. Ending: one band hit, ring-out, silence.\n\nAdult male mid-low chest voice, singing Korean almost spoken, plain and steady. Every chorus: same melody, low register and level; hold the vowels of “손이 먼저 기억해”. No belting, ad-libs or harmonies. Release the last word early.",
+    "lyrics": "[Intro]\n\n[Verse 1]\n빈 트럭이 먼저 떠나고\n나는 버스를 탔어\n주머니 속 열쇠고리가\n오늘따라 가벼워\n반납한 건 하나뿐인데\n괜히 한 번 흔들어 봐\n내리는 곳을 지나쳐서\n옛날 정류장에 섰어\n\n[Chorus]\n손이 먼저 기억해\n셋째 계단 삐걱이는 소리\n손이 먼저 기억해\n아직 주머니 속 열쇠\n\n[Verse 2]\n열쇠를 꽂아 돌려 봐도\n반 바퀴에서 멈춰\n문 너머 낯선 텔레비전\n저녁 뉴스가 새어 나와\n초인종 위에 붙은 이름\n소리 내서 읽어 봐\n열쇠를 고리에서 빼서\n우편함에 넣고 왔어\n\n[Bridge]\n계단 불이 꺼질 때까지\n거기 서 있었어\n\n[Final Chorus]\n손이 먼저 기억해\n셋째 계단 삐걱이는 소리\n손이 먼저 기억해\n이제 빈 고리를 쥐고 가\n\n[Outro]",
+    "bpm": 88,
+    "key_scale": "G major",
+    "time_signature": "4",
+    "vocal_language": "ko",
+    "audio_duration": 117,
+    "audio_format": "wav",
+    "batch_size": 1,
+    "thinking": true,
+    "inference_steps": 50,
+    "guidance_scale": 7,
+    "shift": 1,
+    "use_cot_caption": false,
+    "use_cot_language": false
+  },
+  "ditTextV2": "# Instruction\nFill the audio semantic mask based on the given conditions:\n\n# Caption\nKorean melodic indie band rock. Clean electric guitar, fingerstyle bass, small live drum kit, light room ambience. Verses: picked guitar notes, long bass notes, rim clicks. First chorus: short strummed guitar chords, steady bass, light snare. Bridge: vocal over one clean guitar picking single notes, nothing else; last beat rests. Final chorus: ringing open guitar chords, walking bass, full kit with crash. Only the band grows. No distortion, power chords, synths, strings or key changes. Ending: one band hit, ring-out, silence.\n\nAdult male mid-low chest voice, singing Korean almost spoken, plain and steady. Every chorus: same melody, low register and level; hold the vowels of “손이 먼저 기억해”. No belting, ad-libs or harmonies. Release the last word early.\n\n# Metas\n- bpm: 88\n- timesignature: 4\n- keyscale: G major\n- duration: 117 seconds\n<|endoftext|>\n",
+  "overflowHumanSuffix": "In the final chorus, let the guitar ring wide like a door swinging open in the wind while the drums hit a little harder every bar.",
+  "overflowDitTokens": 259,
+  "mustNotContain": [
+    "answer",
+    "stops for one beat",
+    "Hook"
+  ]
+}

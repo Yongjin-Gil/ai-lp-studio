@@ -1,0 +1,106 @@
+{
+ "fixtureOnly": true,
+ "source": "docs/song-flow/05-reference-song.md 13. (tag lines, hooks, Styles, Human, numbers copied verbatim). The verse lines in raw are test-only and not in 05.",
+ "selection": {
+  "genreId": "indie",
+  "subgenreId": "indie-band",
+  "conceptId": "pulse",
+  "country": null
+ },
+ "storyInput": {
+  "story": "이사를 마치고 돌아오는 길, 이제 내 열쇠로 열리지 않는 문 앞에 섰다.",
+  "lyricsLanguage": "ko",
+  "voiceId": "male",
+  "deliveryId": "on-beat",
+  "deliveryTouched": false,
+  "advanced": null
+ },
+ "raw": {
+  "title": "안 돌아가는 열쇠",
+  "slots": {
+   "A": "열쇠가 안 돌아",
+   "b": "문 너머 남의 집",
+   "v1": [
+    "트럭이 먼저 떠났어",
+    "버스에 혼자 탔어",
+    "열쇠는 아직 있어",
+    "주머니가 가벼워",
+    "옛 정류장에 내려",
+    "골목길을 걸어",
+    "계단을 세 번 올라",
+    "문 앞에 딱 섰어"
+   ],
+   "b2": "이제 내 집 아냐"
+  },
+  "wordNotes": []
+ },
+ "expected": {
+  "durationSec": 101,
+  "sections": [
+   {
+    "id": "intro",
+    "tagLine": "[Intro · 2 bars: bass and drums only]",
+    "startMMSS": "0:00",
+    "startSecRounded": 0
+   },
+   {
+    "id": "hookOpen",
+    "tagLine": "[Hook · 4 bars: short strummed chords, steady bass, light snare]",
+    "startMMSS": "0:06",
+    "startSecRounded": 6
+   },
+   {
+    "id": "verse1",
+    "tagLine": "[Verse · 8 bars: short strummed chords, steady bass, light snare]",
+    "startMMSS": "0:16",
+    "startSecRounded": 16
+   },
+   {
+    "id": "chorus",
+    "tagLine": "[Chorus · 8 bars: short strummed chords, steady bass, light snare, two muted guitar strums answer each line]",
+    "startMMSS": "0:38",
+    "startSecRounded": 38
+   },
+   {
+    "id": "break",
+    "tagLine": "[Break · 4 bars: bass and drums only, band stops for one beat]",
+    "startMMSS": "1:00",
+    "startSecRounded": 60
+   },
+   {
+    "id": "finalChorus",
+    "tagLine": "[Final Chorus · 8 bars: short strummed chords, steady bass, light snare, two muted guitar strums answer each line]",
+    "startMMSS": "1:11",
+    "startSecRounded": 71
+   },
+   {
+    "id": "outro",
+    "tagLine": "[Outro · 2 bars: one last guitar answer, dead stop]",
+    "startMMSS": "1:33",
+    "startSecRounded": 93
+   }
+  ],
+  "hooks": {
+   "A": "열쇠가 안 돌아",
+   "b": "문 너머 남의 집",
+   "b2": "이제 내 집 아냐"
+  },
+  "styles": "Korean melodic indie band rock. Clean electric guitar, fingerstyle bass, small live drum kit, light room ambience. Intro and break: bass and drums only. Elsewhere: short strummed guitar chords, steady bass, light snare. Choruses: two muted guitar strums answer each sung line. The break ends as the band stops for one beat. No build-up. No distortion, power chords, synths, strings or key changes. Ending: one last guitar answer, then a dead stop.",
+  "human": "Adult male mid-low chest voice, singing Korean short clipped phrases, crisp consonants. Choruses: “열쇠가 안 돌아” short and ahead of the beat, then a bar for the guitar. Final chorus: only the last line changes. No belting, ad-libs, harmonies or held notes. Stop dead with the band.",
+  "trimmed": [],
+  "warnings": [],
+  "ditTokens": 233
+ },
+ "mustNotContain": [
+  "Bridge",
+  "quieter",
+  "rim clicks",
+  "single notes",
+  "ringing open",
+  "crash",
+  "grow",
+  "lift",
+  "opens",
+  "(착 착)"
+ ]
+}

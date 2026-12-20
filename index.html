@@ -1,0 +1,16 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI LP 스튜디오 · 한 곡</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><meta name="description" content="이야기를 적으면 한 장의 앨범이 됩니다. 장르를 고르면 AI가 앨범을 기획하고 가사를 써서 노래까지 불러요."><meta property="og:title" content="AI LP · 오후의 음악실"><meta property="og:description" content="이야기를 적으면, 한 장의 앨범이 됩니다."><meta property="og:image" content="og.png"><meta name="theme-color" content="#f2e3d2"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="song.css"><link rel="stylesheet" href="lp.css"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="studio.css"><script src="night.js"></script><script defer src="genre-catalog.js"></script><script defer src="lp-cover.js"></script><script defer src="genre-art.js"></script><script defer src="song-brief.js"></script><script defer src="recommendations.js"></script><script defer src="dit-tokens.js"></script><script defer src="song-generator.js"></script><script defer src="lyric-writer.js"></script><script defer src="song-store.js"></script><script defer src="ace-client.js"></script><script defer src="midi.js"></script><script defer src="review-nav.js"></script><script defer src="harmony-ab.js"></script><script defer src="compare-view.js"></script><script defer src="song-app.js"></script></head>
+<body><header><a class="brand" href="studio.html"><span class="mark">▥</span> AI LP <small>스튜디오</small></a><span><a href="album.html#/">새 앨범 만들기</a> <a href="index.html#/" aria-current="page">한 곡 만들기</a> <a href="studio.html#albums">만든 앨범</a> <a class="out" href="room.html" target="_blank" rel="noopener">듣는 사이트 ↗</a></span></header><main>
+<div id="flow" hidden>
+<section id="screen-home" class="screen" hidden aria-labelledby="home-title"></section>
+<section id="screen-pick" class="screen" hidden aria-labelledby="pick-title"></section>
+<section id="screen-story" class="screen" hidden aria-labelledby="story-title"></section>
+<section id="screen-review" class="screen" hidden aria-labelledby="review-title"></section>
+<section id="screen-take" class="screen" hidden></section>
+<section id="screen-compare" class="screen" hidden aria-labelledby="compare-title"></section>
+<p id="flow-notice" role="status" class="flow-notice"></p>
+</div>
+<section id="legacy" hidden aria-label="기존 도구">
+<p class="legacy-back"><a href="#/">← 송 스튜디오로</a></p>
+<section class="panel"><h2>생성 결과 듣기</h2><label>내 SUNO 곡 링크<input id="resultlink" type="url" placeholder="https://suno.com/song/…"></label><a id="resultopen" target="_blank" rel="noopener" hidden>SUNO에서 결과 열기 ↗</a><label>결과 음원 불러오기<input type="file" accept="audio/*" id="resultfile"></label><audio id="player" controls hidden></audio></section>
+<section class="panel"><h2>MIDI 후편집</h2><p>SUNO Studio에서 결과의 스템을 선택하고 Get MIDI로 내보낸 .mid 파일을 여세요. 음표를 수정한 뒤 DAW에서 이어 작업할 수 있습니다. <a href="https://help.suno.com/en/articles/13925249" target="_blank" rel="noopener">공식 내보내기 안내 ↗</a></p><input id="midifile" type="file" accept=".mid,.midi"><div id="midiedit" hidden><label>트랙<select id="track"></select></label><label>음표<select id="note"></select></label><div class="fields" id="noteFields"></div><button id="export">편집한 MIDI 저장</button></div><div role="status" id="midistatus"></div></section>
+</section></main></body></html>

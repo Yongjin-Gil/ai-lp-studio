@@ -1,0 +1,496 @@
+{
+ "note": "Inputs are authored test cases; every \"python\" value is produced by tools/count-dit-tokens.py --fixture with the real tokenizer. \"expect\" holds numbers documented in 03/05 and is only cross-checked. Never compute \"python\" values with dit-tokens.js.",
+ "tokenizerSha256": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a",
+ "cases": [
+  {
+   "name": "05 §7 band-lift v2 payload",
+   "kind": "payload",
+   "payload": {
+    "prompt": "Korean melodic indie band rock. Clean electric guitar, fingerstyle bass, small live drum kit, light room ambience. Verses: picked guitar notes, long bass notes, rim clicks. First chorus: short strummed guitar chords, steady bass, light snare. Bridge: vocal over one clean guitar picking single notes, nothing else; last beat rests. Final chorus: ringing open guitar chords, walking bass, full kit with crash. Only the band grows. No distortion, power chords, synths, strings or key changes. Ending: one band hit, ring-out, silence.\n\nAdult male mid-low chest voice, singing Korean almost spoken, plain and steady. Every chorus: same melody, low register and level; hold the vowels of “손이 먼저 기억해”. No belting, ad-libs or harmonies. Release the last word early.",
+    "lyrics": "[Intro]\n\n[Verse 1]\n빈 트럭이 먼저 떠나고\n나는 버스를 탔어\n주머니 속 열쇠고리가\n오늘따라 가벼워\n반납한 건 하나뿐인데\n괜히 한 번 흔들어 봐\n내리는 곳을 지나쳐서\n옛날 정류장에 섰어\n\n[Chorus]\n손이 먼저 기억해\n셋째 계단 삐걱이는 소리\n손이 먼저 기억해\n아직 주머니 속 열쇠\n\n[Verse 2]\n열쇠를 꽂아 돌려 봐도\n반 바퀴에서 멈춰\n문 너머 낯선 텔레비전\n저녁 뉴스가 새어 나와\n초인종 위에 붙은 이름\n소리 내서 읽어 봐\n열쇠를 고리에서 빼서\n우편함에 넣고 왔어\n\n[Bridge]\n계단 불이 꺼질 때까지\n거기 서 있었어\n\n[Final Chorus]\n손이 먼저 기억해\n셋째 계단 삐걱이는 소리\n손이 먼저 기억해\n이제 빈 고리를 쥐고 가\n\n[Outro]",
+    "bpm": 88,
+    "key_scale": "G major",
+    "time_signature": "4",
+    "vocal_language": "ko",
+    "audio_duration": 117,
+    "audio_format": "wav",
+    "batch_size": 1,
+    "thinking": false,
+    "use_cot_caption": false,
+    "use_cot_language": false
+   },
+   "keepDitText": true,
+   "expect": {
+    "ditTokens": 231,
+    "lyricsTokens": 297
+   },
+   "python": {
+    "ditText": "# Instruction\nFill the audio semantic mask based on the given conditions:\n\n# Caption\nKorean melodic indie band rock. Clean electric guitar, fingerstyle bass, small live drum kit, light room ambience. Verses: picked guitar notes, long bass notes, rim clicks. First chorus: short strummed guitar chords, steady bass, light snare. Bridge: vocal over one clean guitar picking single notes, nothing else; last beat rests. Final chorus: ringing open guitar chords, walking bass, full kit with crash. Only the band grows. No distortion, power chords, synths, strings or key changes. Ending: one band hit, ring-out, silence.\n\nAdult male mid-low chest voice, singing Korean almost spoken, plain and steady. Every chorus: same melody, low register and level; hold the vowels of “손이 먼저 기억해”. No belting, ad-libs or harmonies. Release the last word early.\n\n# Metas\n- bpm: 88\n- timesignature: 4\n- keyscale: G major\n- duration: 117 seconds\n<|endoftext|>\n",
+    "ditTokens": 231,
+    "captionTokens": 176,
+    "lyricsTokens": 297,
+    "cutIndex": null
+   }
+  },
+  {
+   "name": "05 §9 overflow edit (Human + appended sentence)",
+   "kind": "payload",
+   "payload": {
+    "prompt": "Korean melodic indie band rock. Clean electric guitar, fingerstyle bass, small live drum kit, light room ambience. Verses: picked guitar notes, long bass notes, rim clicks. First chorus: short strummed guitar chords, steady bass, light snare. Bridge: vocal over one clean guitar picking single notes, nothing else; last beat rests. Final chorus: ringing open guitar chords, walking bass, full kit with crash. Only the band grows. No distortion, power chords, synths, strings or key changes. Ending: one band hit, ring-out, silence.\n\nAdult male mid-low chest voice, singing Korean almost spoken, plain and steady. Every chorus: same melody, low register and level; hold the vowels of “손이 먼저 기억해”. No belting, ad-libs or harmonies. Release the last word early. In the final chorus, let the guitar ring wide like a door swinging open in the wind while the drums hit a little harder every bar.",
+    "lyrics": "[Intro]\n\n[Verse 1]\n빈 트럭이 먼저 떠나고\n나는 버스를 탔어\n주머니 속 열쇠고리가\n오늘따라 가벼워\n반납한 건 하나뿐인데\n괜히 한 번 흔들어 봐\n내리는 곳을 지나쳐서\n옛날 정류장에 섰어\n\n[Chorus]\n손이 먼저 기억해\n셋째 계단 삐걱이는 소리\n손이 먼저 기억해\n아직 주머니 속 열쇠\n\n[Verse 2]\n열쇠를 꽂아 돌려 봐도\n반 바퀴에서 멈춰\n문 너머 낯선 텔레비전\n저녁 뉴스가 새어 나와\n초인종 위에 붙은 이름\n소리 내서 읽어 봐\n열쇠를 고리에서 빼서\n우편함에 넣고 왔어\n\n[Bridge]\n계단 불이 꺼질 때까지\n거기 서 있었어\n\n[Final Chorus]\n손이 먼저 기억해\n셋째 계단 삐걱이는 소리\n손이 먼저 기억해\n이제 빈 고리를 쥐고 가\n\n[Outro]",
+    "bpm": 88,
+    "key_scale": "G major",
+    "time_signature": "4",
+    "vocal_language": "ko",
+    "audio_duration": 117,
+    "audio_format": "wav",
+    "batch_size": 1,
+    "thinking": false,
+    "use_cot_caption": false,
+    "use_cot_language": false
+   },
+   "expect": {
+    "ditTokens": 259
+   },
+   "python": {
+    "ditTokens": 259,
+    "captionTokens": 204,
+    "lyricsTokens": 297,
+    "cutIndex": 1056
+   }
+  },
+  {
+   "name": "05 §12 intimate",
+   "kind": "payload",
+   "payload": {
+    "prompt": "Korean melodic indie band rock. Clean electric guitar, fingerstyle bass, small live drum kit, light room ambience. Verses: one clean guitar picking single notes, nothing else. Hooks: picked guitar notes, long bass notes, rim clicks; only guitar between sung lines. It never builds; the last hook stays as small as the first. No distortion, power chords, synths, strings or key changes. Ending: one guitar note left ringing, then silence.\n\nAdult male mid-low chest voice, singing Korean close and soft, with audible breath. Hooks: same pitch as the verses, hold “문이 낯설어”, rest after each line. Final hook: same size; only the last word changes. No belting, high notes, ad-libs or harmonies. Stop before the last guitar note.",
+    "lyrics": "[Intro]\n\n[Verse 1]\n\n[Hook]\n\n[Verse 2]\n\n[Final Hook]\n\n[Outro]",
+    "bpm": 88,
+    "key_scale": "G major",
+    "time_signature": "4",
+    "vocal_language": "ko",
+    "audio_duration": 79,
+    "audio_format": "wav",
+    "batch_size": 1,
+    "thinking": false,
+    "use_cot_caption": false,
+    "use_cot_language": false
+   },
+   "expect": {
+    "ditTokens": 223
+   },
+   "python": {
+    "ditTokens": 223,
+    "captionTokens": 169,
+    "lyricsTokens": 35,
+    "cutIndex": null
+   }
+  },
+  {
+   "name": "05 §13 pulse",
+   "kind": "payload",
+   "payload": {
+    "prompt": "Korean melodic indie band rock. Clean electric guitar, fingerstyle bass, small live drum kit, light room ambience. Intro and break: bass and drums only. Elsewhere: short strummed guitar chords, steady bass, light snare. Choruses: two muted guitar strums answer each sung line. The break ends as the band stops for one beat. No build-up. No distortion, power chords, synths, strings or key changes. Ending: one last guitar answer, then a dead stop.\n\nAdult male mid-low chest voice, singing Korean short clipped phrases, crisp consonants. Choruses: “열쇠가 안 돌아” short and ahead of the beat, then a bar for the guitar. Final chorus: only the last line changes. No belting, ad-libs, harmonies or held notes. Stop dead with the band.",
+    "lyrics": "[Intro]\n\n[Hook]\n\n[Verse]\n\n[Chorus]\n\n[Break]\n\n[Final Chorus]\n\n[Outro]",
+    "bpm": 88,
+    "key_scale": "G major",
+    "time_signature": "4",
+    "vocal_language": "ko",
+    "audio_duration": 101,
+    "audio_format": "wav",
+    "batch_size": 1,
+    "thinking": false,
+    "use_cot_caption": false,
+    "use_cot_language": false
+   },
+   "expect": {
+    "ditTokens": 233
+   },
+   "python": {
+    "ditTokens": 233,
+    "captionTokens": 178,
+    "lyricsTokens": 36,
+    "cutIndex": null
+   }
+  },
+  {
+   "name": "recordings/porch-light-request.json",
+   "kind": "payload",
+   "file": "recordings/porch-light-request.json",
+   "expect": {
+    "ditTokens": 464
+   },
+   "python": {
+    "ditTokens": 464,
+    "captionTokens": 409,
+    "lyricsTokens": 387,
+    "cutIndex": 1102
+   }
+  },
+  {
+   "name": "recordings/forget-you-take-2-request.json",
+   "kind": "payload",
+   "file": "recordings/forget-you-take-2-request.json",
+   "expect": {
+    "ditTokens": 235
+   },
+   "python": {
+    "ditTokens": 235,
+    "captionTokens": 180,
+    "lyricsTokens": 488,
+    "cutIndex": null
+   }
+  },
+  {
+   "name": "249–256 band: blocked but not cut",
+   "kind": "payload",
+   "payload": {
+    "prompt": "Korean melodic indie band rock. Clean electric guitar, fingerstyle bass, small live drum kit, light room ambience. Verses: picked guitar notes, long bass notes, rim clicks. Final chorus: ringing open guitar chords, walking bass, full kit with crash. Only the guitar, bass and drums grow; the vocal never rises. No distortion, power chords, synths, strings or key changes. Ending: one band hit, a short ring-out, then silence.\n\nAdult male mid-low chest voice, singing Korean almost spoken, plain and steady. Chorus: hold the vowels of “손이 먼저 기억해”, same melody every time. On “반 바퀴에서”, stop short, as if the key just jammed. Final chorus: same low register and level as the first chorus. No belting, high notes, ad-libs or harmonies. Release the last word early. keep every line close and plain and steady all the way to",
+    "lyrics": "[Intro · 4 bars: single picked guitar notes]\n\n[Verse 1 · 8 bars: picked guitar, long bass notes, rim clicks]\n빈 트럭이 먼저 떠나고\n나는 버스를 탔어\n주머니 속 열쇠고리가\n오늘따라 가벼워\n반납한 건 하나뿐인데\n괜히 한 번 흔들어 봐\n내리는 곳을 지나쳐서\n옛날 정류장에 섰어\n\n[Chorus · 8 bars: short strummed chords, steady bass, light snare]\n손이 먼저 기억해\n셋째 계단 삐걱이는 소리\n손이 먼저 기억해\n아직 주머니 속 열쇠\n\n[Verse 2 · 8 bars: picked guitar, long bass notes, rim clicks]\n열쇠를 꽂아 돌려 봐도\n반 바퀴에서 멈춰\n문 너머 낯선 텔레비전\n저녁 뉴스가 새어 나와\n초인종 위에 붙은 이름\n소리 내서 읽어 봐\n열쇠를 고리에서 빼서\n우편함에 넣고 왔어\n\n[Bridge · 4 bars: single picked guitar notes, last beat empty]\n계단 불이 꺼질 때까지\n거기 서 있었어\n\n[Final Chorus · 8 bars: ringing open guitar chords, walking bass, full kit; voice stays low and level]\n손이 먼저 기억해\n셋째 계단 삐걱이는 소리\n손이 먼저 기억해\n이제 빈 고리를 쥐고 가\n\n[Outro · 2 bars: one band hit, ring out, silence]",
+    "bpm": 88,
+    "key_scale": "G major",
+    "time_signature": "4",
+    "vocal_language": "ko",
+    "audio_duration": 117,
+    "audio_format": "wav",
+    "batch_size": 1,
+    "thinking": false,
+    "use_cot_caption": false,
+    "use_cot_language": false
+   },
+   "python": {
+    "ditTokens": 252,
+    "captionTokens": 196,
+    "lyricsTokens": 398,
+    "cutIndex": null
+   }
+  },
+  {
+   "name": "exactly at limit 248",
+   "kind": "payload",
+   "payload": {
+    "prompt": "Korean melodic indie band rock. Clean electric guitar, fingerstyle bass, small live drum kit, light room ambience. Verses: picked guitar notes, long bass notes, rim clicks. Final chorus: ringing open guitar chords, walking bass, full kit with crash. Only the guitar, bass and drums grow; the vocal never rises. No distortion, power chords, synths, strings or key changes. Ending: one band hit, a short ring-out, then silence.\n\nAdult male mid-low chest voice, singing Korean almost spoken, plain and steady. Chorus: hold the vowels of “손이 먼저 기억해”, same melody every time. On “반 바퀴에서”, stop short, as if the key just jammed. Final chorus: same low register and level as the first chorus. No belting, high notes, ad-libs or harmonies. Release the last word early. so so so so so so so so",
+    "lyrics": "[Intro · 4 bars: single picked guitar notes]\n\n[Verse 1 · 8 bars: picked guitar, long bass notes, rim clicks]\n빈 트럭이 먼저 떠나고\n나는 버스를 탔어\n주머니 속 열쇠고리가\n오늘따라 가벼워\n반납한 건 하나뿐인데\n괜히 한 번 흔들어 봐\n내리는 곳을 지나쳐서\n옛날 정류장에 섰어\n\n[Chorus · 8 bars: short strummed chords, steady bass, light snare]\n손이 먼저 기억해\n셋째 계단 삐걱이는 소리\n손이 먼저 기억해\n아직 주머니 속 열쇠\n\n[Verse 2 · 8 bars: picked guitar, long bass notes, rim clicks]\n열쇠를 꽂아 돌려 봐도\n반 바퀴에서 멈춰\n문 너머 낯선 텔레비전\n저녁 뉴스가 새어 나와\n초인종 위에 붙은 이름\n소리 내서 읽어 봐\n열쇠를 고리에서 빼서\n우편함에 넣고 왔어\n\n[Bridge · 4 bars: single picked guitar notes, last beat empty]\n계단 불이 꺼질 때까지\n거기 서 있었어\n\n[Final Chorus · 8 bars: ringing open guitar chords, walking bass, full kit; voice stays low and level]\n손이 먼저 기억해\n셋째 계단 삐걱이는 소리\n손이 먼저 기억해\n이제 빈 고리를 쥐고 가\n\n[Outro · 2 bars: one band hit, ring out, silence]",
+    "bpm": 88,
+    "key_scale": "G major",
+    "time_signature": "4",
+    "vocal_language": "ko",
+    "audio_duration": 117,
+    "audio_format": "wav",
+    "batch_size": 1,
+    "thinking": false,
+    "use_cot_caption": false,
+    "use_cot_language": false
+   },
+   "python": {
+    "ditTokens": 248,
+    "captionTokens": 192,
+    "lyricsTokens": 398,
+    "cutIndex": null
+   }
+  },
+  {
+   "name": "one over limit 249",
+   "kind": "payload",
+   "payload": {
+    "prompt": "Korean melodic indie band rock. Clean electric guitar, fingerstyle bass, small live drum kit, light room ambience. Verses: picked guitar notes, long bass notes, rim clicks. Final chorus: ringing open guitar chords, walking bass, full kit with crash. Only the guitar, bass and drums grow; the vocal never rises. No distortion, power chords, synths, strings or key changes. Ending: one band hit, a short ring-out, then silence.\n\nAdult male mid-low chest voice, singing Korean almost spoken, plain and steady. Chorus: hold the vowels of “손이 먼저 기억해”, same melody every time. On “반 바퀴에서”, stop short, as if the key just jammed. Final chorus: same low register and level as the first chorus. No belting, high notes, ad-libs or harmonies. Release the last word early. so so so so so so so so so",
+    "lyrics": "[Intro · 4 bars: single picked guitar notes]\n\n[Verse 1 · 8 bars: picked guitar, long bass notes, rim clicks]\n빈 트럭이 먼저 떠나고\n나는 버스를 탔어\n주머니 속 열쇠고리가\n오늘따라 가벼워\n반납한 건 하나뿐인데\n괜히 한 번 흔들어 봐\n내리는 곳을 지나쳐서\n옛날 정류장에 섰어\n\n[Chorus · 8 bars: short strummed chords, steady bass, light snare]\n손이 먼저 기억해\n셋째 계단 삐걱이는 소리\n손이 먼저 기억해\n아직 주머니 속 열쇠\n\n[Verse 2 · 8 bars: picked guitar, long bass notes, rim clicks]\n열쇠를 꽂아 돌려 봐도\n반 바퀴에서 멈춰\n문 너머 낯선 텔레비전\n저녁 뉴스가 새어 나와\n초인종 위에 붙은 이름\n소리 내서 읽어 봐\n열쇠를 고리에서 빼서\n우편함에 넣고 왔어\n\n[Bridge · 4 bars: single picked guitar notes, last beat empty]\n계단 불이 꺼질 때까지\n거기 서 있었어\n\n[Final Chorus · 8 bars: ringing open guitar chords, walking bass, full kit; voice stays low and level]\n손이 먼저 기억해\n셋째 계단 삐걱이는 소리\n손이 먼저 기억해\n이제 빈 고리를 쥐고 가\n\n[Outro · 2 bars: one band hit, ring out, silence]",
+    "bpm": 88,
+    "key_scale": "G major",
+    "time_signature": "4",
+    "vocal_language": "ko",
+    "audio_duration": 117,
+    "audio_format": "wav",
+    "batch_size": 1,
+    "thinking": false,
+    "use_cot_caption": false,
+    "use_cot_language": false
+   },
+   "python": {
+    "ditTokens": 249,
+    "captionTokens": 193,
+    "lyricsTokens": 398,
+    "cutIndex": null
+   }
+  },
+  {
+   "name": "exactly 256 (server max, not cut)",
+   "kind": "payload",
+   "payload": {
+    "prompt": "Korean melodic indie band rock. Clean electric guitar, fingerstyle bass, small live drum kit, light room ambience. Verses: picked guitar notes, long bass notes, rim clicks. Final chorus: ringing open guitar chords, walking bass, full kit with crash. Only the guitar, bass and drums grow; the vocal never rises. No distortion, power chords, synths, strings or key changes. Ending: one band hit, a short ring-out, then silence.\n\nAdult male mid-low chest voice, singing Korean almost spoken, plain and steady. Chorus: hold the vowels of “손이 먼저 기억해”, same melody every time. On “반 바퀴에서”, stop short, as if the key just jammed. Final chorus: same low register and level as the first chorus. No belting, high notes, ad-libs or harmonies. Release the last word early. so so so so so so so so so so so so so so so so",
+    "lyrics": "[Intro · 4 bars: single picked guitar notes]\n\n[Verse 1 · 8 bars: picked guitar, long bass notes, rim clicks]\n빈 트럭이 먼저 떠나고\n나는 버스를 탔어\n주머니 속 열쇠고리가\n오늘따라 가벼워\n반납한 건 하나뿐인데\n괜히 한 번 흔들어 봐\n내리는 곳을 지나쳐서\n옛날 정류장에 섰어\n\n[Chorus · 8 bars: short strummed chords, steady bass, light snare]\n손이 먼저 기억해\n셋째 계단 삐걱이는 소리\n손이 먼저 기억해\n아직 주머니 속 열쇠\n\n[Verse 2 · 8 bars: picked guitar, long bass notes, rim clicks]\n열쇠를 꽂아 돌려 봐도\n반 바퀴에서 멈춰\n문 너머 낯선 텔레비전\n저녁 뉴스가 새어 나와\n초인종 위에 붙은 이름\n소리 내서 읽어 봐\n열쇠를 고리에서 빼서\n우편함에 넣고 왔어\n\n[Bridge · 4 bars: single picked guitar notes, last beat empty]\n계단 불이 꺼질 때까지\n거기 서 있었어\n\n[Final Chorus · 8 bars: ringing open guitar chords, walking bass, full kit; voice stays low and level]\n손이 먼저 기억해\n셋째 계단 삐걱이는 소리\n손이 먼저 기억해\n이제 빈 고리를 쥐고 가\n\n[Outro · 2 bars: one band hit, ring out, silence]",
+    "bpm": 88,
+    "key_scale": "G major",
+    "time_signature": "4",
+    "vocal_language": "ko",
+    "audio_duration": 117,
+    "audio_format": "wav",
+    "batch_size": 1,
+    "thinking": false,
+    "use_cot_caption": false,
+    "use_cot_language": false
+   },
+   "python": {
+    "ditTokens": 256,
+    "captionTokens": 200,
+    "lyricsTokens": 398,
+    "cutIndex": null
+   }
+  },
+  {
+   "name": "257 (first cut)",
+   "kind": "payload",
+   "payload": {
+    "prompt": "Korean melodic indie band rock. Clean electric guitar, fingerstyle bass, small live drum kit, light room ambience. Verses: picked guitar notes, long bass notes, rim clicks. Final chorus: ringing open guitar chords, walking bass, full kit with crash. Only the guitar, bass and drums grow; the vocal never rises. No distortion, power chords, synths, strings or key changes. Ending: one band hit, a short ring-out, then silence.\n\nAdult male mid-low chest voice, singing Korean almost spoken, plain and steady. Chorus: hold the vowels of “손이 먼저 기억해”, same melody every time. On “반 바퀴에서”, stop short, as if the key just jammed. Final chorus: same low register and level as the first chorus. No belting, high notes, ad-libs or harmonies. Release the last word early. so so so so so so so so so so so so so so so so so",
+    "lyrics": "[Intro · 4 bars: single picked guitar notes]\n\n[Verse 1 · 8 bars: picked guitar, long bass notes, rim clicks]\n빈 트럭이 먼저 떠나고\n나는 버스를 탔어\n주머니 속 열쇠고리가\n오늘따라 가벼워\n반납한 건 하나뿐인데\n괜히 한 번 흔들어 봐\n내리는 곳을 지나쳐서\n옛날 정류장에 섰어\n\n[Chorus · 8 bars: short strummed chords, steady bass, light snare]\n손이 먼저 기억해\n셋째 계단 삐걱이는 소리\n손이 먼저 기억해\n아직 주머니 속 열쇠\n\n[Verse 2 · 8 bars: picked guitar, long bass notes, rim clicks]\n열쇠를 꽂아 돌려 봐도\n반 바퀴에서 멈춰\n문 너머 낯선 텔레비전\n저녁 뉴스가 새어 나와\n초인종 위에 붙은 이름\n소리 내서 읽어 봐\n열쇠를 고리에서 빼서\n우편함에 넣고 왔어\n\n[Bridge · 4 bars: single picked guitar notes, last beat empty]\n계단 불이 꺼질 때까지\n거기 서 있었어\n\n[Final Chorus · 8 bars: ringing open guitar chords, walking bass, full kit; voice stays low and level]\n손이 먼저 기억해\n셋째 계단 삐걱이는 소리\n손이 먼저 기억해\n이제 빈 고리를 쥐고 가\n\n[Outro · 2 bars: one band hit, ring out, silence]",
+    "bpm": 88,
+    "key_scale": "G major",
+    "time_signature": "4",
+    "vocal_language": "ko",
+    "audio_duration": 117,
+    "audio_format": "wav",
+    "batch_size": 1,
+    "thinking": false,
+    "use_cot_caption": false,
+    "use_cot_language": false
+   },
+   "python": {
+    "ditTokens": 257,
+    "captionTokens": 201,
+    "lyricsTokens": 398,
+    "cutIndex": 992
+   }
+  },
+  {
+   "name": "05 §4 Styles",
+   "kind": "text",
+   "text": "Korean melodic indie band rock. Clean electric guitar, fingerstyle bass, small live drum kit, light room ambience. Verses: picked guitar notes, long bass notes, rim clicks. First chorus: short strummed guitar chords, steady bass, light snare. Bridge: vocal over one clean guitar picking single notes, nothing else; last beat rests. Final chorus: ringing open guitar chords, walking bass, full kit with crash. Only the band grows. No distortion, power chords, synths, strings or key changes. Ending: one band hit, ring-out, silence.",
+   "python": {
+    "tokens": 122,
+    "tokensNoEos": 121,
+    "cutIndex": null
+   }
+  },
+  {
+   "name": "05 §4 Human",
+   "kind": "text",
+   "text": "Adult male mid-low chest voice, singing Korean almost spoken, plain and steady. Every chorus: same melody, low register and level; hold the vowels of “손이 먼저 기억해”. No belting, ad-libs or harmonies. Release the last word early.",
+   "python": {
+    "tokens": 56,
+    "tokensNoEos": 55,
+    "cutIndex": null
+   }
+  },
+  {
+   "name": "05 §4 Lyrics",
+   "kind": "text",
+   "text": "[Intro · 4 bars: single picked guitar notes]\n\n[Verse 1 · 8 bars: picked guitar, long bass notes, rim clicks]\n빈 트럭이 먼저 떠나고\n나는 버스를 탔어\n주머니 속 열쇠고리가\n오늘따라 가벼워\n반납한 건 하나뿐인데\n손이 자꾸 세어 봐\n내리는 곳을 지나쳐서\n옛날 정류장에 섰어\n\n[Chorus · 8 bars: short strummed chords, steady bass, light snare]\n손이 먼저 기억해\n셋째 계단 삐걱이는 소리\n손이 먼저 기억해\n아직 주머니 속 열쇠\n\n[Verse 2 · 8 bars: picked guitar, long bass notes, rim clicks]\n열쇠를 꽂아 돌려 봐도\n반 바퀴에서 멈춰\n문 너머 낯선 텔레비전\n저녁 뉴스가 새어 나와\n초인종 위에 붙은 이름\n소리 내서 읽어 봐\n열쇠를 고리에서 빼서\n우편함에 넣고 왔어\n\n[Bridge · 4 bars: single picked guitar notes, last beat empty]\n계단 불이 꺼질 때까지\n거기 서 있었어\n\n[Final Chorus · 8 bars: ringing open guitar chords, walking bass, full kit; voice stays low and level]\n손이 먼저 기억해\n셋째 계단 삐걱이는 소리\n손이 먼저 기억해\n이제 빈 고리를 쥐고 가\n\n[Outro · 2 bars: one band hit, ring out, silence]",
+   "python": {
+    "tokens": 385,
+    "tokensNoEos": 384,
+    "cutIndex": 456
+   }
+  },
+  {
+   "name": "hook ko 손이 먼저 기억해",
+   "kind": "text",
+   "text": "손이 먼저 기억해",
+   "python": {
+    "tokens": 6,
+    "tokensNoEos": 5,
+    "cutIndex": null
+   }
+  },
+  {
+   "name": "English with contractions",
+   "kind": "text",
+   "text": "I'll say it's fine, but you're LATE again—DON'T we'd've known?",
+   "python": {
+    "tokens": 22,
+    "tokensNoEos": 21,
+    "cutIndex": null
+   }
+  },
+  {
+   "name": "Japanese",
+   "kind": "text",
+   "text": "終電を逃したふたりが、少しずつ近づいていく。",
+   "python": {
+    "tokens": 19,
+    "tokensNoEos": 18,
+    "cutIndex": null
+   }
+  },
+  {
+   "name": "Korean NFD (decomposed jamo)",
+   "kind": "text",
+   "text": "이사를 마치고 돌아오는 길",
+   "python": {
+    "tokens": 10,
+    "tokensNoEos": 9,
+    "cutIndex": null
+   }
+  },
+  {
+   "name": "Japanese NFD dakuten",
+   "kind": "text",
+   "text": "がぎぐげご パピプペポ",
+   "python": {
+    "tokens": 12,
+    "tokensNoEos": 11,
+    "cutIndex": null
+   }
+  },
+  {
+   "name": "Latin combining accents",
+   "kind": "text",
+   "text": "Café déjà vu, naïve résumé",
+   "python": {
+    "tokens": 12,
+    "tokensNoEos": 11,
+    "cutIndex": null
+   }
+  },
+  {
+   "name": "emoji incl. ZWJ and flags",
+   "kind": "text",
+   "text": "밤 🌙 열쇠 🔑 가족 👨‍👩‍👧‍👦 🇰🇷 끝 👍🏽",
+   "python": {
+    "tokens": 32,
+    "tokensNoEos": 31,
+    "cutIndex": null
+   }
+  },
+  {
+   "name": "curly and straight quotes",
+   "kind": "text",
+   "text": "Chorus: hold “손이 먼저”, ‘작게’, \"plain\" and 'soft'.",
+   "python": {
+    "tokens": 21,
+    "tokensNoEos": 20,
+    "cutIndex": null
+   }
+  },
+  {
+   "name": "unicode spaces",
+   "kind": "text",
+   "text": "a b　c de﻿f g  \t h",
+   "python": {
+    "tokens": 19,
+    "tokensNoEos": 18,
+    "cutIndex": null
+   }
+  },
+  {
+   "name": "CRLF and blank lines",
+   "kind": "text",
+   "text": "line one\r\nline two\r\n\r\n\n  indented\n\n",
+   "python": {
+    "tokens": 12,
+    "tokensNoEos": 11,
+    "cutIndex": null
+   }
+  },
+  {
+   "name": "numbers and units",
+   "kind": "text",
+   "text": "88 BPM, 4/4, 117 seconds, 2026-12-09, 3.14159, ①②③ ٣٤",
+   "python": {
+    "tokens": 49,
+    "tokensNoEos": 48,
+    "cutIndex": null
+   }
+  },
+  {
+   "name": "special tokens inside text",
+   "kind": "text",
+   "text": "a<|endoftext|>b <|im_start|>user<|im_end|> <think>x</think> <|endoftext",
+   "python": {
+    "tokens": 16,
+    "tokensNoEos": 15,
+    "cutIndex": null
+   }
+  },
+  {
+   "name": "meta block",
+   "kind": "text",
+   "text": "- bpm: 88\n- timesignature: 4\n- keyscale: G major\n- duration: 117 seconds\n",
+   "python": {
+    "tokens": 32,
+    "tokensNoEos": 31,
+    "cutIndex": null
+   }
+  },
+  {
+   "name": "mixed ko/en/ja line",
+   "kind": "text",
+   "text": "문 앞에서 open the door, ドアの前で 멈춰",
+   "python": {
+    "tokens": 17,
+    "tokensNoEos": 16,
+    "cutIndex": null
+   }
+  },
+  {
+   "name": "empty string",
+   "kind": "text",
+   "text": "",
+   "python": {
+    "tokens": 1,
+    "tokensNoEos": 0,
+    "cutIndex": null
+   }
+  },
+  {
+   "name": "hook candidate: 괜찮다고 말하는 밤",
+   "kind": "text",
+   "text": "괜찮다고 말하는 밤",
+   "python": {
+    "tokens": 8,
+    "tokensNoEos": 7,
+    "cutIndex": null
+   }
+  },
+  {
+   "name": "hook candidate: 아무 말도 못 하고 돌아서",
+   "kind": "text",
+   "text": "아무 말도 못 하고 돌아서",
+   "python": {
+    "tokens": 9,
+    "tokensNoEos": 8,
+    "cutIndex": null
+   }
+  },
+  {
+   "name": "hook candidate: 오늘 밤엔 괜찮다고 말해 줘",
+   "kind": "text",
+   "text": "오늘 밤엔 괜찮다고 말해 줘",
+   "python": {
+    "tokens": 15,
+    "tokensNoEos": 14,
+    "cutIndex": null
+   }
+  },
+  {
+   "name": "hook candidate: 문을 닫고 혼자 걸어가는 밤",
+   "kind": "text",
+   "text": "문을 닫고 혼자 걸어가는 밤",
+   "python": {
+    "tokens": 14,
+    "tokensNoEos": 13,
+    "cutIndex": null
+   }
+  },
+  {
+   "name": "hook candidate: 열쇠를 쥐고 한참 서 있었어",
+   "kind": "text",
+   "text": "열쇠를 쥐고 한참 서 있었어",
+   "python": {
+    "tokens": 13,
+    "tokensNoEos": 12,
+    "cutIndex": null
+   }
+  }
+ ],
+ "generatedBy": "tools/count-dit-tokens.py (transformers AutoTokenizer, local files only)"
+}

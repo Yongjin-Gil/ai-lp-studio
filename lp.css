@@ -1,0 +1,14 @@
+/* LP 표지 + 반쯤 꺼낸 레코드 (album.html, turntable.html) */
+.lp{position:relative;width:min(100%,340px);aspect-ratio:1.45/1}
+.lp-cover{position:absolute;left:0;top:0;width:69%;aspect-ratio:1;box-shadow:0 14px 28px rgba(40,25,15,.28),0 2px 4px rgba(40,25,15,.2);border-radius:2px;overflow:hidden;z-index:1}
+.lp-cover svg{display:block;width:100%;height:100%}
+.lp-disc{position:absolute;top:3%;right:0;width:63%;aspect-ratio:1;border-radius:50%;
+ background:repeating-radial-gradient(circle,#191714 0 1.2px,#26231f 1.2px 2.6px);box-shadow:0 8px 18px rgba(0,0,0,.25);transition:transform .5s ease}
+.lp-disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(125deg,transparent 35%,rgba(255,255,255,.1) 48%,transparent 58%)}
+.lp-disc span{position:absolute;inset:34%;border-radius:50%}
+.lp-disc span::after{content:"";position:absolute;left:50%;top:50%;width:8%;height:8%;margin:-4%;border-radius:50%;background:#1b1a18}
+a:hover .lp-disc,.lp:hover .lp-disc{transform:translateX(8%) rotate(30deg)}
+.lp-small{width:100%}
+.lp-disc,#now .disc .vn{background:repeating-radial-gradient(circle,#0006 0 .65px,transparent 1px 2px),conic-gradient(#070707,#232220 38deg,#090909 60deg,#595551 79deg,#151515 98deg,#030303 142deg,#393632,#040404);box-shadow:0 8px 16px #0007,inset 0 0 0 3px #090909}
+.lp-cover::after{content:"";position:absolute;inset:0;box-shadow:inset 2px 1px 2px #fff3;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.lp-disc{transition:none}a:hover .lp-disc,.lp:hover .lp-disc{transform:none}}
