@@ -18,6 +18,7 @@ const before = () => { try { return JSON.parse(/AILP_STATIC = (\{.*?\});/.exec(f
 const repoAt = args.indexOf('--repo'), repo = repoAt >= 0 ? args.splice(repoAt, 2)[1] : before();
 const pagesAt = args.indexOf('--pages'), pagesOnly = pagesAt >= 0 && !!args.splice(pagesAt, 1);
 const only = args;
+const HOME = 'https://yongjin-gil.github.io/ai-lp/'; // 듣는 사이트를 연 주소
 const PAGES = ['room.html', 'turntable.html'];
 const FILES = ['img/deck.jpg', 'img/tonearm.png', 'room.css', 'cafe.css', 'img/record-cafe.jpg', 'img/cafe-night.jpg', 'img/dance.jpg', 'img/rain.jpg', 'img/summer.jpg', 'img/diary.jpg', 'img/band.jpg', 'img/amp.jpg', 'img/listening-room.jpg', 'room.js', 'turntable.css', 'turntable.js', 'lp.css', 'lp-cover.js', 'genre-catalog.js', 'api.js', 'favicon.svg', 'og.png'];
 
@@ -56,7 +57,8 @@ function publicAlbum(a) {
   fs.cpSync(path.join(ROOT, 'showcase'), path.join(OUT, 'showcase'), {recursive: true}); // 장르 샘플 18개, 제작 과정, 메이킹 필름, Discussion
   const flag = `<script>window.AILP_STATIC = ${JSON.stringify({repo})};</script>`;
   for (const p of PAGES) {
-    const html = fs.readFileSync(path.join(ROOT, p), 'utf8').replace('<script src="api.js">', flag + '<script src="api.js">');
+    const html = fs.readFileSync(path.join(ROOT, p), 'utf8').replace('<script src="api.js">', flag + '<script src="api.js">')
+      .replace('property="og:image" content="og.png"', `property="og:image" content="${HOME}og.png"`); // 링크 미리보기는 전체 주소여야 보인다
     fs.writeFileSync(path.join(OUT, p), html);
   }
   fs.copyFileSync(path.join(OUT, 'room.html'), path.join(OUT, 'index.html'));
