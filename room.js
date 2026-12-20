@@ -240,7 +240,7 @@ ${['640', '1030'].map((x, k) => `<g aria-hidden="true"><rect x="${x}" y="${398}"
       <section><strong>메이킹 필름</strong><p>여덟 마디 비트에서 여섯 장의 앨범이 되기까지. 2분 31초, 소리가 나와요.</p>
       <video class="film" controls preload="none" playsinline poster="showcase/making-film.jpg" src="showcase/making-film.mp4" aria-label="AI LP 메이킹 필름"></video></section>
       <div class="stats"><div><b>18</b><span>세부 장르</span></div><div><b>54</b><span>장르 × 흐름 조합</span></div><div><b>3</b><span>곡의 흐름</span></div></div>
-      <div class="stats" id="made" aria-live="polite"><div><b>…</b><span>지금까지 만든 앨범</span></div><div><b>…</b><span>만든 노래</span></div><div><b>…</b><span>곡당 걸린 시간</span></div></div>
+      <div class="stats" id="made" aria-live="polite"><div><b>…</b><span>완성한 앨범</span></div><div><b>…</b><span>만든 버전</span></div><div><b>…</b><span>버전당 걸린 시간</span></div></div>
       <table class="spec"><tr><th>가사</th><td>Gemma 4 31B · MLX. 앨범 기획, 곡마다 가사, 훅이 겹치지 않게 다시 쓰기</td></tr>
       <tr><th>노래</th><td>ACE-Step 1.5 XL-sft + 5Hz LM 4B. 곡의 흐름을 먼저 설계하고 50단계로 소리를 만듦</td></tr>
       <tr><th>완성</th><td>ffmpeg. -14 LUFS로 음량을 맞추고 가사집·표지와 함께 ZIP</td></tr>
@@ -281,13 +281,16 @@ ${['640', '1030'].map((x, k) => `<g aria-hidden="true"><rect x="${x}" y="${398}"
     const box = $('#discussion'); if (box) box.innerHTML = html;
   }
 
-  // 실제 숫자: 기획을 마친 앨범, 완성된 노래(버전 포함), 한 곡을 만드는 데 걸린 평균 시간
+  // 실제 숫자: 기획을 마친 앨범, 만든 버전(앨범에서 뺀 곡도 포함)과 그중 고른 곡, 한 버전을 만드는 데 걸린 평균 시간
   async function made() {
     const full = await Promise.all(ready().map(a => fetch(Api.path('/api/albums/' + encodeURIComponent(a.id))).then(r => r.json()).catch(() => null)));
-    const takes = full.filter(Boolean).flatMap(a => (a.tracks || []).flatMap(t => t.takes || [])).filter(k => k.status === 'done');
-    const secs = takes.map(k => k.seconds).filter(Number.isFinite), avg = secs.length ? Math.round(secs.reduce((x, y) => x + y, 0) / secs.length) : 0;
+    const got = full.filter(Boolean), picked = got.reduce((n, a) => n + (a.finished?.tracks?.length || 0), 0);
+    // 듣는 사이트의 자료에는 뺀 곡이 없어서, 버전마다 걸린 시간만 versionSeconds로 따로 싣는다
+    const times = got.flatMap(a => a.versionSeconds || (a.tracks || []).flatMap(t => t.takes || []).filter(k => k.status === 'done').map(k => k.seconds));
+    const secs = times.filter(Number.isFinite), avg = secs.length ? Math.round(secs.reduce((x, y) => x + y, 0) / secs.length) : 0;
     const box = $('#made'); if (!box) return;
-    box.querySelectorAll('b').forEach((b, i) => { b.textContent = [`${ready().length}장`, `${takes.length}곡`, avg ? `${Math.floor(avg / 60)}분 ${String(avg % 60).padStart(2, '0')}초` : '—'][i]; });
+    box.querySelectorAll('b').forEach((b, i) => { b.textContent = [`${ready().length}장`, `${times.length}`, avg ? `${Math.floor(avg / 60)}분 ${String(avg % 60).padStart(2, '0')}초` : '—'][i]; });
+    if (picked) box.querySelectorAll('span')[1].textContent = `만든 버전 · ${picked}곡 선택`;
   }
 
   // 장르 샘플: 하나를 틀면 앞의 소리는 멈추고, 다시 누르거나 창을 닫아도 멈춘다

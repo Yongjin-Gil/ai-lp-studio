@@ -31,7 +31,8 @@ function publicAlbum(a) {
     takes: (t.takes || []).filter(k => k.status === 'done').map(k => ({id: k.id, n: k.n, status: 'done', seconds: k.seconds})),
   }));
   const finished = {status: 'done', tracks: a.finished.tracks.map(({no, title, takeId, seconds}) => ({no, title, takeId, seconds}))};
-  return {id: a.id, title: a.title, concept: a.concept, narrative: a.narrative, status: a.status, subgenreId: a.subgenreId, voiceId: a.voiceId, theme: a.theme, trackCount: tracks.length, createdAt: a.createdAt, tracks, finished};
+  return {id: a.id, title: a.title, concept: a.concept, narrative: a.narrative, status: a.status, subgenreId: a.subgenreId, voiceId: a.voiceId, theme: a.theme, trackCount: tracks.length, createdAt: a.createdAt, tracks, finished,
+    versionSeconds: a.tracks.flatMap(t => t.takes || []).filter(k => k.status === 'done').map(k => k.seconds)}; // 앨범에서 뺀 곡도 센다
 }
 
 (async () => {
