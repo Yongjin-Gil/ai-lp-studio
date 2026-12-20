@@ -31,7 +31,7 @@
     <p class="sub">장르를 고르면 AI가 앨범을 기획하고 가사를 써서 노래까지 불러요.</p>
     <div class="acts">
       <button type="button" class="btn main" data-open="turntable">앨범 들어보기</button>
-      <button type="button" class="btn" data-open="process">만드는 과정 보기</button>
+      <a class="btn" href="#making-film">만드는 과정 보기</a>
     </div>
   </div>
   <section id="now" aria-label="추천 음반" hidden>
@@ -44,7 +44,18 @@
       </div>
     </div>
   </section>
-  <a class="scroll" href="#menu" aria-label="메뉴 보기"><span></span></a>
+</section>
+
+<section id="making-film" aria-labelledby="film-title">
+  <h2 id="film-title" tabindex="-1">여덟 마디에서 여섯 장의 앨범으로</h2>
+  <p>작은 비트 편집기에서 시작해 108개의 버전을 만들고, 34곡을 골랐습니다.<br>AI LP를 만들어 온 과정을 담았습니다.</p>
+  <div class="screen">
+    <video playsinline preload="none" width="960" height="540" poster="showcase/making-film-still.jpg" data-src="showcase/making-film.mp4" aria-label="AI LP 메이킹 필름"></video>
+    <button type="button" class="play" aria-label="메이킹 필름 재생, 2분 31초"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+    <span class="length" aria-hidden="true">02:31</span>
+    <p class="film-error" role="status"></p>
+  </div>
+  <button type="button" class="more" data-open="process">한 곡이 만들어지는 과정 자세히 보기 →</button>
 </section>
 
 <section id="menu">

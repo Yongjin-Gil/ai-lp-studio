@@ -174,6 +174,11 @@
   for (const e of ['wheel', 'touchmove']) $('words-list').addEventListener(e, () => { readingUntil = Date.now() + 4000; }, {passive: true});
   $('lines').onclick = () => { $('words-art').innerHTML = LpCover.svg(state.album); readingUntil = 0; words.showModal(); centerLine(false); };
   $('words-close').onclick = () => words.close();
+  // 창 바깥을 누르면 닫는다. 휴대폰은 창이 화면을 꽉 채우므로 창 안의 빈 곳도 여백으로 본다
+  const blank = e => e.target === words || (matchMedia('(max-width:860px)').matches && !e.target.closest('button,input,#words-list span,#words h2,#words p'));
+  let pressed = false; // 재생 막대를 끌다가 바깥에서 손을 떼도 닫히지 않게, 누른 곳도 여백이어야 한다
+  words.addEventListener('pointerdown', e => { pressed = blank(e); });
+  words.addEventListener('click', e => { if (pressed && blank(e)) words.close(); pressed = false; });
   $('words-play').onclick = () => $('play').click();
   setInterval(() => { if (!audio.paused) followLyrics(); }, 100); // timeupdate는 0.25초마다라 줄이 늦게 바뀐다
   audio.addEventListener('seeked', followLyrics);

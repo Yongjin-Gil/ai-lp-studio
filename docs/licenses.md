@@ -14,7 +14,7 @@
 | 쓴 곳 | 출처 |
 |---|---|
 | 첫 화면과 배경의 카페 사진 | Unsplash: [hamtom](https://unsplash.com/photos/sRrgfw5HnxI), [Fatemeh Rz](https://unsplash.com/photos/JHEGJTvatps), [X F](https://unsplash.com/photos/pPhRZSm0g44), [Vladislav Bogutski](https://unsplash.com/photos/8KByBVAm1nM) |
-| 앨범 표지, 장르 그림, 턴테이블 | AI로 만듦(Codex) |
+| 앨범 표지, 장르 그림, 턴테이블 | AI로 만듦 |
 
 [Unsplash 라이선스](https://unsplash.com/license)는 무료 사용과 수정을 허용하고 출처 표시를 의무로 두지 않습니다. 그래도 사이트 아래에 작가 이름을 적었습니다. 사진을 그대로 팔거나 비슷한 사진 서비스를 만드는 데 쓰는 것은 허용되지 않습니다.
 

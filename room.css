@@ -87,7 +87,6 @@ dialog footer button.next:hover,.cta.main:hover{filter:brightness(1.1)}
 .chips button[aria-pressed=true],.chips .on{background:var(--accent);border-color:var(--accent);color:var(--paper)}
 dialog summary{cursor:pointer;color:var(--accent);font-size:15px;padding:10px 0}
 .words{white-space:pre-line}
-.film{display:block;width:100%;aspect-ratio:16/9;margin-top:12px;border-radius:6px;background:#120d0a}
 #discussion p{margin-bottom:12px}
 #discussion ul{margin:0 0 12px;padding-left:20px;line-height:1.72;color:var(--sub);word-break:keep-all}
 #discussion b{color:var(--ink)}

@@ -237,14 +237,14 @@ ${['640', '1030'].map((x, k) => `<g aria-hidden="true"><rect x="${x}" y="${398}"
     if (key === 'genres') return `<p class="lead">라디오 다이얼을 돌리듯, 6개 장르 18가지 소리. 각 소리는 세 가지 흐름으로 만들 수 있어요. 이름을 누르면 25초씩 들려드려요.</p>
       ${Catalog.genres.map(g => `<section><strong>${esc(g.name)}</strong><p aria-live="polite">${esc(g.homeLine || '')}</p><div class="chips">${Catalog.subgenres.filter(s => s.genreId === g.id).map(s => `<button type="button" data-sample="${s.id}" aria-pressed="false">${esc(s.name)}</button>`).join('')}</div></section>`).join('')}`;
     if (key === 'about') return `<p class="lead">AI가 앨범을 기획하고 가사를 써서 노래까지 불러요.</p>
-      <section><strong>메이킹 필름</strong><p>여덟 마디 비트에서 여섯 장의 앨범이 되기까지. 2분 31초, 소리가 나와요.</p>
-      <video class="film" controls preload="none" playsinline poster="showcase/making-film.jpg" src="showcase/making-film.mp4" aria-label="AI LP 메이킹 필름"></video></section>
+      <section><strong>메이킹 필름</strong><p>여덟 마디 비트에서 여섯 장의 앨범이 되기까지의 기록이에요.</p>
+      <div class="ctas"><a class="cta" data-film href="${$('#making-film') ? '' : 'room.html'}#making-film">메이킹 필름 보기 · 02:31</a></div></section>
       <div class="stats"><div><b>18</b><span>세부 장르</span></div><div><b>54</b><span>장르 × 흐름 조합</span></div><div><b>3</b><span>곡의 흐름</span></div></div>
       <div class="stats" id="made" aria-live="polite"><div><b>…</b><span>완성한 앨범</span></div><div><b>…</b><span>만든 버전</span></div><div><b>…</b><span>버전당 걸린 시간</span></div></div>
       <table class="spec"><tr><th>가사</th><td>Gemma 4 31B · MLX. 앨범 기획, 곡마다 가사, 훅이 겹치지 않게 다시 쓰기</td></tr>
       <tr><th>노래</th><td>ACE-Step 1.5 XL-sft + 5Hz LM 4B. 곡의 흐름을 먼저 설계하고 50단계로 소리를 만듦</td></tr>
       <tr><th>완성</th><td>ffmpeg. -14 LUFS로 음량을 맞추고 가사집·표지와 함께 ZIP</td></tr>
-      <tr><th>화면</th><td>의존성 없는 HTML·CSS·JS. LP 표지와 턴테이블은 SVG로 그리고, 카페 사진은 Unsplash 무료 사진</td></tr></table>
+      <tr><th>화면</th><td>의존성 없는 HTML·CSS·JS. 앨범 표지는 AI로 만든 그림에 제목을 얹고, 카페 사진은 Unsplash 무료 사진</td></tr></table>
       <section><strong>장르를 데이터로</strong><p>장르마다 악기 단계(혼자 → 전체), 대답하는 소리, 피할 것을 적어 두고, 곡의 흐름(처음·후렴·마지막)과 엮어 엔진에 보낼 한 문장을 만들어요. 문장 길이 한도와 금지어는 테스트가 지켜요.</p></section>
       <section><strong>Discussion</strong><p>만들며 부딪힌 문제와 아직 풀지 못한 것이에요.</p><div id="discussion"></div></section>`;
     return '';
@@ -327,14 +327,52 @@ ${['640', '1030'].map((x, k) => `<g aria-hidden="true"><rect x="${x}" y="${398}"
   }
   sample.addEventListener('ended', stopSample);
 
+  // 메이킹 필름: 재생을 눌러야 영상 주소를 연결한다. 실패하면 멈춘 곳부터 다시 시도한다
+  function film() {
+    const video = $('#making-film video'); if (!video) return;
+    const play = $('#making-film .play'), length = $('#making-film .length'), error = $('#making-film .film-error');
+    let at = 0;
+    const cover = on => { play.hidden = length.hidden = !on; video.controls = !on; };
+    const fail = () => {
+      if (!video.hasAttribute('src')) return;
+      const focused = document.activeElement === video;
+      at = video.currentTime || at;
+      video.removeAttribute('src'); video.load();
+      cover(true);
+      error.textContent = '영상을 불러오지 못했어요. 재생 버튼을 다시 눌러 주세요.';
+      if (focused) play.focus({preventScroll: true});
+    };
+    play.addEventListener('click', () => {
+      error.textContent = '';
+      cover(false);
+      video.src = video.dataset.src;
+      if (at) video.currentTime = at;
+      video.focus({preventScroll: true});
+      video.play().catch(e => { if (e.name !== 'AbortError') fail(); }); // AbortError: 불러오는 사이 창을 열어 멈춘 것
+    });
+    video.addEventListener('error', fail);
+    video.addEventListener('play', () => { stopSample(); if (dlg().open) video.pause(); });
+    addEventListener('pagehide', () => video.pause());
+  }
+
   const dlg = () => $('#panel');
-  function open(key) {
+  let opener = null; // 창을 닫으면 돌아갈 자리
+  function open(key, from) {
     const d = dlg(), i = ORDER.indexOf(key);
+    if (!d.open) opener = from || null;
     stopSample();
+    $('#making-film video')?.pause();
     $('#panel-pos').textContent = `${String(i + 1).padStart(2, '0')} / ${String(ORDER.length).padStart(2, '0')} — ${TAG[key]}`;
     $('#panel-title').textContent = TITLE[key];
     $('#panel-body').innerHTML = body(key);
     if (key === 'about') { made(); discussion(); }
+    const toFilm = $('#panel-body [data-film]'), section = $('#making-film');
+    if (toFilm && section) toFilm.onclick = e => {
+      e.preventDefault();
+      opener = $('#film-title');
+      close();
+      section.scrollIntoView();
+    };
     if ($('#record')) record();
     for (const b of d.querySelectorAll('[data-sample]')) b.onclick = () => playSample(b);
     const prev = ORDER[(i + ORDER.length - 1) % ORDER.length], next = ORDER[(i + 1) % ORDER.length];
@@ -452,13 +490,14 @@ ${['640', '1030'].map((x, k) => `<g aria-hidden="true"><rect x="${x}" y="${398}"
           const selected = $('#now .featured-link[href]');
           if (selected) return location.assign(selected.href);
         }
-        open(b.dataset.open);
+        open(b.dataset.open, b);
       });
     }
     $('#night').addEventListener('click', () => night(!document.body.classList.contains('night')));
+    film();
     $('#close').addEventListener('click', close);
     dlg().addEventListener('click', e => { if (e.target === dlg()) close(); });
-    dlg().addEventListener('close', () => { stopSample(); $('#panel video')?.pause(); $('#room')?.classList.remove('spin'); history.replaceState(null, '', location.pathname); });
+    dlg().addEventListener('close', () => { stopSample(); opener?.focus({preventScroll: true}); opener = null; $('#room')?.classList.remove('spin'); history.replaceState(null, '', location.pathname); });
     try { albums = await (await fetch(Api.path('/api/albums'))).json(); } catch { albums = []; }
     draw(); tick(); setInterval(tick, 30000);
     const key = location.hash.slice(1);
