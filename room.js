@@ -403,7 +403,7 @@ ${['640', '1030'].map((x, k) => `<g aria-hidden="true"><rect x="${x}" y="${398}"
         link.href = `turntable.html#${encodeURIComponent(album.id)}`;
         link.setAttribute('aria-label', album.title + ' 턴테이블로 듣기');
         now.querySelector('b').textContent = album.title;
-        now.querySelector('.album-caption span').textContent = [genre?.name, album.trackCount && 'A면 ' + Math.ceil(album.trackCount / 2) + '곡'].filter(Boolean).join('  ·  ');
+        now.querySelector('.album-caption span').textContent = [genre?.name, album.trackCount && `A면 ${Math.ceil(album.trackCount / 2)}곡`, album.trackCount > 1 && `B면 ${Math.floor(album.trackCount / 2)}곡`].filter(Boolean).join('  ·  ');
       }
       prev.onclick = () => show(-1);
       next.onclick = () => show(1);
