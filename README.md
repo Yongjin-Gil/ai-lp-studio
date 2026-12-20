@@ -1,15 +1,38 @@
-# AI LP · 오후의 음악실
+<div align="center">
 
-> 이야기를 적으면, 한 장의 앨범이 됩니다.
+<h1>AI LP</h1>
 
-앨범에 담고 싶은 이야기 한 문단을 적으면, 앨범 기획부터 곡마다의 가사, 실제로 부른 노래, 음량을 맞춘 마스터, 가사집과 표지까지 만들어 주는 앨범 스튜디오입니다.
-기획부터 마스터링까지 한 프로그램 안에서 이어집니다.
+<p><b>이야기를 적으면, 한 장의 앨범이 됩니다.</b><br>앨범 기획부터 가사, 노래, 마스터링까지 이어지는 앨범 스튜디오입니다.</p>
 
-- **지금 들어 보기:** https://yongjin-gil.github.io/ai-lp/ ([저장소](https://github.com/Yongjin-Gil/ai-lp))
-- **듣는 사이트:** `room.html`(음악실), `turntable.html`(턴테이블). 완성한 앨범을 듣기만 합니다.
+<a href="https://yongjin-gil.github.io/ai-lp/"><img src="showcase/readme/turntable.gif" width="820" alt="턴테이블에서 노래에 맞춰 가사가 나오는 화면"></a>
+
+<h3><a href="https://yongjin-gil.github.io/ai-lp/">▶ 만든 앨범 들어 보기</a> &nbsp;·&nbsp; <a href="#실행하기">실행하기</a></h3>
+
+</div>
+
+앨범에 담고 싶은 이야기 한 문단을 적으면 앨범 기획, 곡마다의 가사, 노래, 음량을 맞춘 마스터, 가사집과 표지까지 한 프로그램 안에서 만듭니다.
+
+- **듣는 사이트:** `room.html`(음악실), `turntable.html`(턴테이블). 완성한 앨범을 듣기만 합니다. ([저장소](https://github.com/Yongjin-Gil/ai-lp))
 - **만드는 사이트(스튜디오):** `studio.html`(첫 화면), `album.html`(새 앨범), `index.html`(한 곡). 가사를 고치고 노래를 골라 앨범으로 묶습니다.
 
-![AI LP](og.png)
+## 이 프로그램으로 만든 앨범
+표지를 누르면 바로 들을 수 있습니다.
+
+<table>
+<tr>
+<td align="center" width="33%"><a href="https://yongjin-gil.github.io/ai-lp/turntable.html#a-mxtzbzkghlsa"><img src="showcase/readme/neo-soul.jpg" width="250" alt="우리의 사소한 기적 앨범 표지"></a><br><b>우리의 사소한 기적</b><br><sub>네오 소울 · 5곡</sub></td>
+<td align="center" width="33%"><a href="https://yongjin-gil.github.io/ai-lp/turntable.html#a-mxtzbzkhwy65"><img src="showcase/readme/alt-rock.jpg" width="250" alt="다시 켜지는 불빛 앨범 표지"></a><br><b>다시 켜지는 불빛</b><br><sub>얼터너티브 록 · 5곡</sub></td>
+<td align="center" width="33%"><a href="https://yongjin-gil.github.io/ai-lp/turntable.html#a-mxtzbzkh129w"><img src="showcase/readme/indie-band.jpg" width="250" alt="마지막 합주곡 앨범 표지"></a><br><b>마지막 합주곡</b><br><sub>기타 밴드 · 6곡</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><a href="https://yongjin-gil.github.io/ai-lp/turntable.html#a-mxtzbzk8hcf6"><img src="showcase/readme/piano-ballad.jpg" width="250" alt="우산 아래 머문 시간 앨범 표지"></a><br><b>우산 아래 머문 시간</b><br><sub>피아노 발라드 · 6곡</sub></td>
+<td align="center" width="33%"><a href="https://yongjin-gil.github.io/ai-lp/turntable.html#a-mxtzbzkajwge"><img src="showcase/readme/synth-pop.jpg" width="250" alt="여름밤, 너와 나의 거리 앨범 표지"></a><br><b>여름밤, 너와 나의 거리</b><br><sub>신스 팝 · 6곡</sub></td>
+<td align="center" width="33%"><a href="https://yongjin-gil.github.io/ai-lp/turntable.html#a-mxtzbzkf8phe"><img src="showcase/readme/guitar-rap.jpg" width="250" alt="원룸의 일기장 앨범 표지"></a><br><b>원룸의 일기장</b><br><sub>기타 랩 · 6곡</sub></td>
+</tr>
+</table>
+
+## 만드는 화면
+![스튜디오 첫 화면](showcase/readme/studio.jpg)
 
 ## 무엇을 하나요
 | 단계 | 하는 일 | 걸리는 시간 |
