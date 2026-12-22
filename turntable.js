@@ -10,7 +10,13 @@
   const ARM = Math.hypot(TIP[0] - PIVOT[0], TIP[1] - PIVOT[1]);
   const RPM = 33.333, LEAD = 1600, GAP = 2200; // 들어가는 홈, 곡 사이 홈(ms)
   const mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
-  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  // 휴대폰은 화면이 꺼지면 Web Audio와 타이머가 멈춘다. 그래서 노래는 거치지 않고 바로 내보내고, 기다림은 화면이 꺼지는 순간 끝낸다
+  const phone = matchMedia('(pointer:coarse)').matches;
+  const sleep = ms => (phone && document.hidden) ? Promise.resolve() : new Promise(r => {
+    const done = () => { clearTimeout(timer); document.removeEventListener('visibilitychange', done); r(); };
+    const timer = setTimeout(done, ms);
+    if (phone) document.addEventListener('visibilitychange', done);
+  });
 
   // 바늘 끝이 판 중심에서 r만큼 떨어지는 톤암 각도. 0도는 쉬는 자리(판 밖)다.
   const base = Math.atan2(TIP[1] - PIVOT[1], TIP[0] - PIVOT[0]);
@@ -36,11 +42,10 @@
   function audioSetup() {
     if (ctx) return;
     ctx = new (window.AudioContext || window.webkitAudioContext)();
-    const src = ctx.createMediaElementSource(audio);
     const low = ctx.createBiquadFilter(); low.type = 'lowshelf'; low.frequency.value = 160;
     const high = ctx.createBiquadFilter(); high.type = 'highshelf'; high.frequency.value = 9000;
     warm = {low, high};
-    src.connect(low).connect(high).connect(ctx.destination);
+    if (!phone) ctx.createMediaElementSource(audio).connect(low).connect(high).connect(ctx.destination); // 휴대폰에서는 잡음만 ctx로 낸다
     // 잡음 4초: 아주 작은 쉬익 소리 + 가끔 '틱'
     const len = ctx.sampleRate * 4, buf = ctx.createBuffer(2, len, ctx.sampleRate);
     for (let ch = 0; ch < 2; ch++) {
@@ -62,6 +67,15 @@
     warm.low.gain.value = on ? 2.5 : 0; warm.high.gain.value = on ? -3 : 0;
     setNoise(state.needle ? 1 : 0);
   }
+  // 휴대폰에서는 ctx가 깨어나기를 기다리지 않는다(잠금 화면에서 누르면 깨어나지 못한다)
+  async function wakeAudio() {
+    audioSetup(); if (ctx.state === 'running') return;
+    if (!phone) await ctx.resume(); else if (!document.hidden) ctx.resume().catch(() => {});
+  }
+  if (phone) document.addEventListener('visibilitychange', () => {
+    if (!ctx) return;
+    (document.hidden ? ctx.suspend() : ctx.resume()).catch(() => {});
+  });
   function setNoise(level) {
     if (!noiseGain) return;
     const v = $('analog').checked ? level * .5 : 0;
@@ -216,11 +230,26 @@
     if (!t) return;
     $('now').append(`${t.no}. ${t.title}`);
     const s = document.createElement('small'); s.textContent = state.side ? 'B면' : 'A면'; $('now').append(s);
+    nowPlaying(t);
   }
   // ⏸ 같은 글자는 휴대폰에서 이모지로 바뀌어 보이므로 그림으로 그린다
   const icon = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
   const PLAY = icon('M8 5v14l11-7z'), PAUSE = icon('M7 5h3.5v14H7zM13.5 5H17v14h-3.5z');
-  const drawPlay = () => { $('play').innerHTML = $('words-play').innerHTML = state.needle ? PAUSE : PLAY; $('play').setAttribute('aria-label', state.needle ? '바늘 들기' : '바늘 내리기'); $('words-play').setAttribute('aria-label', state.needle ? '멈추기' : '재생'); };
+  // 잠금 화면에 곡 이름과 표지, 재생 버튼을 보여 준다
+  const session = navigator.mediaSession;
+  function nowPlaying(t) {
+    if (!session || !window.MediaMetadata) return;
+    session.metadata = new MediaMetadata({title: t.title, artist: 'AI LP', album: state.album.title,
+      artwork: [{src: new URL(`showcase/readme/${state.album.subgenreId}.jpg`, location.href).href, sizes: '540x540', type: 'image/jpeg'}]});
+  }
+  if (session) for (const [name, act] of [
+    ['play', () => { if (!state.needle) resume(); }], ['pause', () => lift()],
+    ['nexttrack', () => $('next').click()], ['previoustrack', () => $('prev').click()],
+    ['seekto', e => seekTo(e.seekTime)],
+  ]) try { session.setActionHandler(name, act); } catch {}
+  const drawPlay = () => {
+    if (session) session.playbackState = state.needle ? 'playing' : state.index < 0 ? 'none' : 'paused';
+     $('play').innerHTML = $('words-play').innerHTML = state.needle ? PAUSE : PLAY; $('play').setAttribute('aria-label', state.needle ? '바늘 들기' : '바늘 내리기'); $('words-play').setAttribute('aria-label', state.needle ? '멈추기' : '재생'); };
 
   // ---- 동작 ----
   async function flipTo(side) {
@@ -239,7 +268,7 @@
   async function playFrom(i, at = 0) {
     const t = state.tracks[i]; if (!t?.url) return;
     state.heard.add(i);
-    audioSetup(); if (ctx.state === 'suspended') await ctx.resume();
+    await wakeAudio();
     if (sideOf(i) !== state.side) { const before = state.run; await flipTo(sideOf(i)); if (state.run !== before + 1) return; } // 뒤집는 사이에 다른 버튼을 눌렀으면 그만둔다
     const my = ++state.run;
     state.index = i; drawList(); drawNow();
@@ -262,7 +291,7 @@
       if (i >= 0) return playFrom(i);
     }
     if (state.index < 0) { const i = state.tracks.findIndex(t => t.url && sideOf(state.tracks.indexOf(t)) === state.side); return playFrom(i >= 0 ? i : state.tracks.findIndex(t => t.url)); }
-    audioSetup(); if (ctx.state === 'suspended') await ctx.resume();
+    await wakeAudio();
     const my = ++state.run; motor(true); await sleep(700); if (my !== state.run) return;
     state.needle = true; setNoise(1); drawPlay(); armForProgress(); await sleep(500); if (my !== state.run) return;
     audio.play();
