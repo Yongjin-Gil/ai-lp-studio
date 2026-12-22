@@ -123,7 +123,7 @@
   }
   // ---- 가사: 노래를 따라가는 세 줄, 누르면 전체 가사 ----
   const words = $('words');
-  let shown = null, lineAt = null; // 화면에 그린 곡, 지금 줄(줄 사이가 길게 비면 -1)
+  let shown = null, lineAt = null, firstLine = 0; // 화면에 그린 곡, 지금 줄(줄 사이가 길게 비면 -1), 세 줄 가운데 첫 줄의 번호
   const lyricTrack = () => state.tracks[state.index] || sideTracks(state.side)[0]; // 고른 곡이 없으면 이 면의 첫 곡
   function drawLyrics() {
     const t = lyricTrack(); if (!t || t === shown) return;
@@ -143,7 +143,7 @@
   // 이 줄부터 듣기. 멈춰 있었다면 바늘을 내리고 그 자리에서 시작한다.
   async function seekLine(t, i) {
     const at = Math.max(0, t.times[i][0] - .15), k = state.tracks.indexOf(t);
-    if (state.index !== k || !audio.src) return playFrom(k, at);
+    if (state.index !== k || !audio.src || !audio.duration) return playFrom(k, at);
     seekTo(at);
     if (audio.paused && !state.needle) resume();
   }
@@ -162,6 +162,7 @@
     if (key === lineAt) return;
     lineAt = key;
     const text = i => t.lines[i]?.text || '', first = !t.times ? 0 : at >= 0 ? at - 1 : Math.max(0, next - 1);
+    firstLine = first;
     [...$('lines').children].forEach((s, i) => { s.textContent = text(first + i); s.className = at >= 0 && i === 1 ? 'on' : ''; });
     [...$('words-list').children].forEach((li, i) => { li.classList.toggle('on', i === at); if (i === at) li.setAttribute('aria-current', 'true'); else li.removeAttribute('aria-current'); });
     if (words.open) centerLine();
@@ -172,7 +173,13 @@
   }
   let readingUntil = 0; // 직접 넘겨 읽는 동안에는 4초 동안 따라가지 않는다
   for (const e of ['wheel', 'touchmove']) $('words-list').addEventListener(e, () => { readingUntil = Date.now() + 4000; }, {passive: true});
-  $('lines').onclick = () => { $('words-art').innerHTML = LpCover.svg(state.album); readingUntil = 0; words.showModal(); centerLine(false); };
+  $('lines').onclick = e => {
+    // 휴대폰에서 듣다가 멈췄을 때는 누른 줄부터 다시 튼다. 그 밖에는 전체 가사를 연다
+    const t = lyricTrack(), i = firstLine + [...$('lines').children].indexOf(e.target);
+    if (matchMedia('(max-width:860px)').matches && state.index >= 0 && !state.needle && t.times && e.target !== $('lines') && t.lines[i]) return seekLine(t, i);
+    openWords();
+  };
+  const openWords = () => { $('words-art').innerHTML = LpCover.svg(state.album); readingUntil = 0; words.showModal(); centerLine(false); };
   $('words-close').onclick = () => words.close();
   // 창 바깥을 누르면 닫는다. 휴대폰은 창이 화면을 꽉 채우므로 창 안의 빈 곳도 여백으로 본다
   const blank = e => e.target === words || (matchMedia('(max-width:860px)').matches && !e.target.closest('button,input,#words-list span,#words h2,#words p'));
@@ -210,7 +217,10 @@
     $('now').append(`${t.no}. ${t.title}`);
     const s = document.createElement('small'); s.textContent = state.side ? 'B면' : 'A면'; $('now').append(s);
   }
-  const drawPlay = () => { $('play').textContent = state.needle ? '⏸' : '▶'; $('play').setAttribute('aria-label', state.needle ? '바늘 들기' : '바늘 내리기'); $('words-play').textContent = $('play').textContent; $('words-play').setAttribute('aria-label', state.needle ? '멈추기' : '재생'); };
+  // ⏸ 같은 글자는 휴대폰에서 이모지로 바뀌어 보이므로 그림으로 그린다
+  const icon = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  const PLAY = icon('M8 5v14l11-7z'), PAUSE = icon('M7 5h3.5v14H7zM13.5 5H17v14h-3.5z');
+  const drawPlay = () => { $('play').innerHTML = $('words-play').innerHTML = state.needle ? PAUSE : PLAY; $('play').setAttribute('aria-label', state.needle ? '바늘 들기' : '바늘 내리기'); $('words-play').setAttribute('aria-label', state.needle ? '멈추기' : '재생'); };
 
   // ---- 동작 ----
   async function flipTo(side) {

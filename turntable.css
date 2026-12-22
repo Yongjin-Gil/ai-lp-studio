@@ -14,9 +14,11 @@ body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.55 -apple-system,"Ap
 @keyframes flip{50%{transform:scaleX(0)}}
 #lamp.on{fill:#ff6a3d;filter:drop-shadow(0 0 4px #ff6a3d)}
 .controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:22px}
-.controls button{background:#3b2a1f;color:var(--ink);border:1px solid #5d4434;border-radius:999px;width:44px;height:44px;font-size:16px;cursor:pointer}
+.controls button{padding:0;background:#3b2a1f;color:var(--ink);border:1px solid #5d4434;border-radius:999px;width:44px;height:44px;font-size:16px;cursor:pointer}
 .controls button:hover{background:#4c3627}.controls button:focus-visible,.side li button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .controls button.big{width:58px;height:58px;font-size:22px;background:var(--accent);color:#2a1a10;border-color:var(--accent)}
+.controls button svg,#words-play svg{display:block;width:22px;height:22px;margin:auto;fill:currentColor;pointer-events:none}
+.controls button.big svg{width:28px;height:28px}
 .controls button.text{width:auto;padding:0 18px;font-size:14px}
 .controls button:disabled{opacity:.4;cursor:default}
 .switch{margin-left:auto;color:var(--dim);font-size:14px;display:flex;gap:6px;align-items:center;cursor:pointer}
@@ -76,7 +78,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:50;pointer-events:none;
 #words header,#words-list,#words footer{position:relative}
 #words header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:26px 30px 12px}
 #words h2{margin:0;font:400 24px/1.3 var(--serif)}#words header p{margin:2px 0 0;color:var(--dim);font-size:14px}
-#words-close,#words-play{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid #f1e6d633;background:none;color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+#words-close,#words-play{padding:0;width:44px;height:44px;flex:none;border-radius:50%;border:1px solid #f1e6d633;background:none;color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
 #words-list{flex:1;min-height:0;overflow-y:auto;margin:0;padding:12px 30px 45%;list-style:none;overscroll-behavior:contain;scrollbar-width:none;-webkit-mask:linear-gradient(#0000,#000 5%,#000 82%,#0000);mask:linear-gradient(#0000,#000 5%,#000 82%,#0000)}
 #words-list .gap{margin-top:26px}
 #words-list button,#words-list span{display:block;width:100%;padding:7px 0;border:0;background:none;font:inherit;font-size:21px;line-height:1.5;text-align:left;word-break:keep-all;color:#f1e6d699;transition:color .25s}
